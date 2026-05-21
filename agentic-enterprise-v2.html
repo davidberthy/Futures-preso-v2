@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Future of the Agentic Enterprise — Salesforce Futures</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Avant Garde Demi SFDC';src:local('Avant Garde Demi SFDC'),local('AvantGardeDemiSFDC'),local('ITC Avant Garde Gothic Demi');font-weight:600;font-display:swap;}
+@font-face{font-family:'Salesforce Sans';src:local('Salesforce Sans'),local('SalesforceSans-Regular');font-weight:400;font-display:swap;}
+@font-face{font-family:'Salesforce Sans';src:local('Salesforce Sans Light'),local('SalesforceSans-Light');font-weight:300;font-display:swap;}
+@font-face{font-family:'Salesforce Sans';src:local('Salesforce Sans Bold'),local('SalesforceSans-Bold');font-weight:700;font-display:swap;}
+
+:root{
+  --font-heading:'Avant Garde Demi SFDC','ITC Avant Garde Gothic','Century Gothic','Outfit',sans-serif;
+  --font-body:'Salesforce Sans','Outfit','Helvetica Neue',sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace;
+  --sf-blue:#0176D3;--sf-blue-light:#1B96FF;--sf-blue-dark:#032D60;
+  --sf-cloud:#00A1E0;--sf-navy:#16325C;
+  --accent-amber:#FE9339;--accent-gold:#F4BC25;
+  --accent-red:#EA001E;--accent-green:#2E844A;
+  --accent-purple:#9333EA;--accent-pink:#EC4899;
+  --sf-bg-light:#D4E5F7;--ts:0.35s;
+}
+[data-theme="dark"]{
+  --bg:#0a0e1a;--bg2:#111827;--bg3:#151d2e;
+  --t1:#e8ecf4;--t2:#8b95a8;--t3:#4a5568;
+  --brd:rgba(255,255,255,0.06);--grid:rgba(1,118,211,0.07);
+  --glow:rgba(1,118,211,0.1);--sk:rgba(1,118,211,0.07);
+  --sks:#5a6a82;--nav:rgba(10,14,26,0.88);
+  --togbg:#1e293b;--togk:#e8ecf4;--togi:"☾";
+  --ared-bg:rgba(234,0,30,0.06);--ared-bd:rgba(234,0,30,0.22);
+  --aamb-bg:rgba(254,147,57,0.07);--aamb-bd:rgba(254,147,57,0.22);
+  --ablu-bg:rgba(1,118,211,0.07);--ablu-bd:rgba(1,118,211,0.22);
+  --agrn-bg:rgba(46,132,74,0.07);--agrn-bd:rgba(46,132,74,0.22);
+  --apur-bg:rgba(147,51,234,0.08);--apur-bd:rgba(147,51,234,0.22);
+}
+[data-theme="light"]{
+  --bg:#D4E5F7;--bg2:#ffffff;--bg3:#EBF2FA;
+  --t1:#032D60;--t2:#444444;--t3:#94a3b8;
+  --brd:rgba(0,0,0,0.07);--grid:rgba(1,118,211,0.05);
+  --glow:rgba(1,118,211,0.05);--sk:rgba(1,118,211,0.04);
+  --sks:#94a3b8;--nav:rgba(212,229,247,0.92);
+  --togbg:#e2e8f0;--togk:#032D60;--togi:"☀";
+  --ared-bg:rgba(234,0,30,0.04);--ared-bd:rgba(234,0,30,0.15);
+  --aamb-bg:rgba(254,147,57,0.06);--aamb-bd:rgba(254,147,57,0.18);
+  --ablu-bg:rgba(1,118,211,0.05);--ablu-bd:rgba(1,118,211,0.15);
+  --agrn-bg:rgba(46,132,74,0.04);--agrn-bd:rgba(46,132,74,0.15);
+  --apur-bg:rgba(147,51,234,0.05);--apur-bd:rgba(147,51,234,0.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font-body);color:var(--t1);-webkit-font-smoothing:antialiased;transition:background var(--ts),color var(--ts);}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--glow) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+/* ── CHROME ── */
+.tog{position:fixed;top:16px;right:24px;z-index:200;width:56px;height:30px;background:var(--togbg);border-radius:15px;border:1px solid var(--brd);cursor:pointer;transition:background var(--ts);display:flex;align-items:center;padding:0 4px;}
+.tog::after{content:var(--togi);width:22px;height:22px;border-radius:50%;background:var(--togk);display:flex;align-items:center;justify-content:center;font-size:12px;transition:transform var(--ts),background var(--ts);}
+[data-theme="light"] .tog::after{transform:translateX(24px);}
+.progress-track{position:fixed;top:0;left:0;right:0;height:3px;background:var(--brd);z-index:100;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sf-blue),var(--sf-cloud));transition:width .4s;border-radius:0 2px 2px 0;}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--nav);backdrop-filter:blur(12px);border-top:1px solid var(--brd);z-index:100;font-family:var(--font-mono);font-size:12px;color:var(--t3);transition:background var(--ts);}
+.nav-bar .ctr{color:var(--sf-blue-light);letter-spacing:1px;}
+.nav-bar .sec{color:var(--t2);text-transform:uppercase;letter-spacing:2px;font-size:10px;}
+
+/* ── DECK ── */
+.deck{position:relative;width:100%;height:100%;z-index:1;}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:64px 96px 80px;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;pointer-events:none;overflow-y:auto;}
+.slide.active{opacity:1;transform:translateY(0);pointer-events:auto;}
+.slide.exit-up{opacity:0;transform:translateY(-18px);}
+.close-s{justify-content:center;align-items:center;text-align:center;}
+
+/* ── TYPOGRAPHY ── */
+.sn{font-family:var(--font-mono);font-size:11px;color:var(--sf-blue);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;opacity:.75;}
+h1{font-family:var(--font-heading);font-size:clamp(44px,5.4vw,78px);font-weight:700;line-height:1.04;letter-spacing:-2px;margin-bottom:22px;}
+h1 .a{color:var(--sf-blue-light);}
+h1 .d{color:var(--t3);font-weight:300;font-family:var(--font-body);}
+h2{font-family:var(--font-heading);font-size:clamp(28px,3.4vw,46px);font-weight:700;line-height:1.15;letter-spacing:-1px;margin-bottom:18px;}
+h2 .a{color:var(--sf-blue-light);}
+h2 .gr{color:var(--accent-green);}
+h2 .am{color:var(--accent-amber);}
+h2 .pu{color:var(--accent-purple);}
+h2 .rd{color:var(--accent-red);}
+h3{font-family:var(--font-heading);font-size:20px;font-weight:600;color:var(--sf-blue-light);margin-bottom:12px;}
+.sub{font-family:var(--font-body);font-size:clamp(18px,2vw,24px);font-weight:300;color:var(--t2);line-height:1.55;max-width:740px;}
+.lead{font-family:var(--font-body);font-size:18px;color:var(--t2);line-height:1.6;max-width:860px;margin-bottom:16px;}
+.quote{font-family:var(--font-body);font-size:clamp(20px,2.5vw,32px);font-weight:300;font-style:italic;color:var(--t1);border-left:3px solid var(--sf-blue);padding-left:24px;margin:20px 0;line-height:1.5;}
+.attrib{font-family:var(--font-mono);font-size:13px;color:var(--t3);letter-spacing:1px;margin-top:8px;}
+.dv{width:48px;height:3px;background:var(--sf-blue);border-radius:2px;margin:14px 0;}
+
+/* ── CARDS ── */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px;}
+.c{background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:20px;transition:border-color .3s,background var(--ts);}
+.c:hover{border-color:rgba(1,118,211,.3);}
+.cl{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sf-blue-light);margin-bottom:8px;}
+.ct{font-family:var(--font-heading);font-size:18px;font-weight:700;margin-bottom:6px;}
+.cd{font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.55;}
+
+/* ── ALERTS ── */
+.ac{border-radius:12px;padding:16px 20px;margin:10px 0;transition:background var(--ts),border var(--ts);}
+.ac-r{background:var(--ared-bg);border:1px solid var(--ared-bd);}
+.ac-a{background:var(--aamb-bg);border:1px solid var(--aamb-bd);}
+.ac-b{background:var(--ablu-bg);border:1px solid var(--ablu-bd);}
+.ac-g{background:var(--agrn-bg);border:1px solid var(--agrn-bd);}
+.ac-p{background:var(--apur-bg);border:1px solid var(--apur-bd);}
+.at{font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.ac-r .at{color:var(--accent-red);}
+.ac-a .at{color:var(--accent-amber);}
+.ac-b .at{color:var(--sf-blue-light);}
+.ac-g .at{color:var(--accent-green);}
+.ac-p .at{color:var(--accent-purple);}
+.att{font-family:var(--font-heading);font-size:17px;font-weight:700;margin-bottom:5px;}
+.ab{font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.5;}
+.ab strong{color:var(--t1);}
+
+/* ── FLOW ── */
+.fc{display:flex;align-items:center;gap:0;margin:18px 0;flex-wrap:wrap;}
+.fn{background:var(--bg2);border:1px solid var(--brd);border-radius:10px;padding:12px 20px;font-family:var(--font-body);font-size:15px;font-weight:500;white-space:nowrap;transition:background var(--ts);}
+.fn.hi{border-color:var(--sf-blue);background:rgba(1,118,211,.12);color:var(--sf-blue-light);}
+.fn.hig{border-color:var(--accent-green);background:rgba(46,132,74,.1);color:var(--accent-green);}
+.fn.hia{border-color:var(--accent-amber);background:rgba(254,147,57,.09);color:var(--accent-amber);}
+.fn.higo{border-color:var(--accent-gold);background:rgba(244,188,37,.08);color:var(--accent-gold);}
+.fn.hip{border-color:var(--accent-purple);background:rgba(147,51,234,.1);color:var(--accent-purple);}
+.fa{font-family:var(--font-mono);color:var(--t3);font-size:18px;padding:0 8px;}
+
+/* ── LAYOUTS ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;}
+.two-6{display:grid;grid-template-columns:3fr 2fr;gap:36px;align-items:start;}
+.two-4{display:grid;grid-template-columns:2fr 3fr;gap:36px;align-items:start;}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.bl{list-style:none;margin-top:10px;}
+.bl li{position:relative;padding:7px 0 7px 22px;font-family:var(--font-body);font-size:15px;color:var(--t2);line-height:1.5;border-bottom:1px solid var(--brd);}
+.bl li:last-child{border-bottom:none;}
+.bl li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--sf-blue);}
+.bl li strong{color:var(--t1);font-weight:600;}
+
+/* ── METRICS ── */
+.metrics{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;}
+.metric{background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px;flex:1;text-align:center;min-width:110px;}
+.mnum{font-family:var(--font-heading);font-size:38px;font-weight:700;line-height:1;}
+.mlbl{font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--t3);margin-top:6px;}
+
+/* ── PULL QUOTE ── */
+.pull{background:var(--bg2);border:1px solid var(--brd);border-left:3px solid var(--sf-blue);border-radius:10px;padding:16px 20px;margin:10px 0;}
+.pull-txt{font-family:var(--font-body);font-size:15px;font-style:italic;color:var(--t1);line-height:1.55;font-weight:300;}
+.pull-attr{font-family:var(--font-mono);font-size:11px;color:var(--t3);letter-spacing:1px;margin-top:8px;text-transform:uppercase;}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-left:7px;vertical-align:middle;}
+.badge-s{background:rgba(1,118,211,.15);color:var(--sf-blue-light);border:1px solid rgba(1,118,211,.25);}
+
+/* ── SVG SKETCHES ── */
+.sk-s{stroke:var(--sks);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.sk-a{stroke:var(--sf-blue-light);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.sketch-bg{position:absolute;pointer-events:none;z-index:-1;}
+
+@keyframes sd{from{stroke-dashoffset:400;}to{stroke-dashoffset:0;}}
+.slide.active .sk-draw path,.slide.active .sk-draw line,.slide.active .sk-draw circle,.slide.active .sk-draw ellipse,.slide.active .sk-draw rect,.slide.active .sk-draw polyline{stroke-dasharray:400;stroke-dashoffset:400;animation:sd 1.4s ease forwards;}
+.slide.active .sk-draw .s1{animation-delay:.1s;}
+.slide.active .sk-draw .s2{animation-delay:.3s;}
+.slide.active .sk-draw .s3{animation-delay:.5s;}
+.slide.active .sk-draw .s4{animation-delay:.7s;}
+.slide.active .sk-draw .s5{animation-delay:.9s;}
+.slide.active .sk-draw .s6{animation-delay:1.1s;}
+
+/* ── ANIMATIONS ── */
+@keyframes fu{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.slide.active .ai{animation:fu .5s ease forwards;}
+.slide.active .d1{animation-delay:.08s;opacity:0;}
+.slide.active .d2{animation-delay:.18s;opacity:0;}
+.slide.active .d3{animation-delay:.30s;opacity:0;}
+.slide.active .d4{animation-delay:.42s;opacity:0;}
+.slide.active .d5{animation-delay:.54s;opacity:0;}
+.slide.active .d6{animation-delay:.66s;opacity:0;}
+
+/* ── REVEAL SYSTEM ── */
+/* Elements with .rv start hidden; .show makes them appear with a smooth fade-up */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease;}
+.rv.show{opacity:1;transform:translateY(0);}
+.rv-scale{opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s ease;}
+.rv-scale.show{opacity:1;transform:scale(1);}
+
+@keyframes sparkle-pulse{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.15);}}
+.sparkle{animation:sparkle-pulse 3s ease-in-out infinite;}
+.sparkle:nth-of-type(2){animation-delay:1s;}
+.sparkle:nth-of-type(3){animation-delay:2s;}
+
+@keyframes spin-slow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.spin-slow{animation:spin-slow 24s linear infinite;transform-origin:center;}
+
+/* ── SOURCES ── */
+.sources{position:absolute;bottom:56px;left:96px;right:96px;font-family:var(--font-mono);font-size:10px;color:var(--t3);line-height:1.7;border-top:1px solid var(--brd);padding-top:6px;}
+.sources a{color:inherit;text-decoration:underline;opacity:.8;}
+
+/* ── REVEAL HINT ── */
+.reveal-hint{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:10px;color:var(--sf-blue-light);letter-spacing:2px;opacity:0;transition:opacity .3s;z-index:99;pointer-events:none;}
+.reveal-hint.show{opacity:.7;}
+.reveal-hint::after{content:' ▸';opacity:.6;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .slide{padding:36px 24px 80px;}
+  .two,.two-6,.two-4,.three,.four{grid-template-columns:1fr;}
+  .fc{flex-direction:column;align-items:flex-start;}
+  .fa{transform:rotate(90deg);}
+  .sources{left:24px;right:24px;}
+}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--t3);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+<div class="tog" id="togBtn"></div>
+<div class="reveal-hint" id="revealHint">PRESS TO REVEAL</div>
+
+<div class="deck" id="deck">
+
+<!-- ════════════════ SLIDE 1 — TITLE ════════════════ -->
+<div class="slide active" data-section="SALESFORCE FUTURES" style="justify-content:center;">
+  <div class="two" style="align-items:center;gap:80px;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--sf-blue-light);margin-bottom:24px;" class="ai d1">SALESFORCE FUTURES</div>
+      <h1 class="ai d2" style="font-size:clamp(48px,6.5vw,92px);">The Future<br>of the<br><span class="a">Agentic</span><br>Enterprise</h1>
+    </div>
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;height:520px;" class="ai d3">
+      <!-- Decorative sphere/halo composition that echoes the source visual without copying it -->
+      <svg width="100%" height="100%" viewBox="0 0 480 480" style="max-width:480px;">
+        <defs>
+          <radialGradient id="orb" cx="42%" cy="38%" r="55%">
+            <stop offset="0%" stop-color="#1B96FF" stop-opacity=".55"/>
+            <stop offset="60%" stop-color="#0176D3" stop-opacity=".25"/>
+            <stop offset="100%" stop-color="#032D60" stop-opacity=".05"/>
+          </radialGradient>
+          <radialGradient id="hl" cx="32%" cy="28%" r="20%">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Outer halo ring -->
+        <circle cx="240" cy="240" r="220" fill="none" stroke="#1B96FF" stroke-width="1.5" opacity=".25" class="spin-slow"/>
+        <circle cx="240" cy="240" r="220" fill="none" stroke="#1B96FF" stroke-width="0.8" stroke-dasharray="3,8" opacity=".4"/>
+        <!-- Main orb -->
+        <circle cx="240" cy="240" r="170" fill="url(#orb)" stroke="#1B96FF" stroke-width="2" opacity=".95"/>
+        <!-- Highlight -->
+        <circle cx="240" cy="240" r="170" fill="url(#hl)"/>
+        <!-- Inner text -->
+        <text x="240" y="225" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="300" fill="#e8ecf4" letter-spacing="2">Anticipate</text>
+        <text x="240" y="252" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="300" fill="#e8ecf4" letter-spacing="2">Imagine</text>
+        <text x="240" y="279" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" font-weight="300" fill="#e8ecf4" letter-spacing="2">Shape</text>
+        <line x1="200" y1="295" x2="280" y2="295" stroke="#1B96FF" stroke-width="1.5"/>
+        <text x="240" y="318" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" font-weight="700" fill="#1B96FF" letter-spacing="2">THE FUTURE</text>
+        <!-- Sparkle accents -->
+        <g class="sparkle">
+          <path d="M 120 130 L 124 142 L 136 146 L 124 150 L 120 162 L 116 150 L 104 146 L 116 142 Z" fill="#F4BC25" opacity=".75"/>
+        </g>
+        <g class="sparkle">
+          <path d="M 380 100 L 383 110 L 393 113 L 383 116 L 380 126 L 377 116 L 367 113 L 377 110 Z" fill="#F4BC25" opacity=".55"/>
+        </g>
+        <g class="sparkle">
+          <path d="M 400 360 L 403 369 L 412 372 L 403 375 L 400 384 L 397 375 L 388 372 L 397 369 Z" fill="#00A1E0" opacity=".55"/>
+        </g>
+        <g class="sparkle">
+          <path d="M 80 380 L 83 388 L 91 391 L 83 394 L 80 402 L 77 394 L 69 391 L 77 388 Z" fill="#00A1E0" opacity=".45"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 2 — FORWARD-LOOKING STATEMENTS ════════════════ -->
+<div class="slide" data-section="LEGAL">
+  <h3 class="ai d1" style="font-family:var(--font-heading);font-size:24px;color:var(--t1);font-weight:700;margin-bottom:24px;">Forward-looking statements</h3>
+  <p class="ai d2" style="font-family:var(--font-body);font-size:13px;color:var(--t2);line-height:1.7;max-width:1000px;">
+    This presentation contains forward-looking statements about, among other things, trend analyses and statements regarding future events, anticipated growth and industry prospects, and our strategies, expectation or plans regarding product releases and enhancements. The achievement or success of the matters covered by such forward-looking statements involves risks, uncertainties and assumptions. If any such risks or uncertainties materialize or if any of the assumptions prove incorrect, results or outcomes could differ materially from those expressed or implied by these forward-looking statements. The risks and uncertainties referred to above include those factors discussed in Salesforce's reports filed from time to time with the Securities and Exchange Commission, including, but not limited to our ability to meet the expectations of our customers; uncertainties regarding AI technologies and their integration into our product offerings; the effect of evolving domestic and foreign government regulations; regulatory developments and regulatory investigations involving us or affecting our industry; our ability to successfully introduce new services and product features, including related to AI and Agentforce; our ability to execute our business plans; the pace of change and innovation and our ability to compete in the markets in which we participate; and our ability to maintain and enhance our brands.
+  </p>
+</div>
+
+<!-- ════════════════ SLIDE 3 — THE TEAM ════════════════ -->
+<div class="slide" data-section="SALESFORCE FUTURES">
+  <div class="two-4 ai d1" style="align-items:center;gap:60px;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sf-blue-light);margin-bottom:14px;">SALESFORCE FUTURES · STRATEGY WORK</div>
+      <h2 class="ai d2" style="font-size:clamp(28px,3.3vw,44px);">We help Salesforce's leaders and our customers <span class="a">anticipate, imagine, and shape the future.</span></h2>
+    </div>
+    <div class="ai d3">
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:18px;">THE TEAM</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
+        <div class="c" style="padding:18px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(1,118,211,.3),rgba(0,161,224,.2));border:1px solid rgba(1,118,211,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:var(--sf-blue-light);font-weight:700;margin-bottom:10px;">PS</div>
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;">Peter Schwartz</div>
+        </div>
+        <div class="c" style="padding:18px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(46,132,74,.3),rgba(46,132,74,.15));border:1px solid rgba(46,132,74,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:var(--accent-green);font-weight:700;margin-bottom:10px;">MC</div>
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;">Mick Costigan</div>
+        </div>
+        <div class="c" style="padding:18px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(254,147,57,.3),rgba(254,147,57,.15));border:1px solid rgba(254,147,57,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:var(--accent-amber);font-weight:700;margin-bottom:10px;">ME</div>
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;">Marc Escobosa</div>
+        </div>
+        <div class="c" style="padding:18px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(147,51,234,.3),rgba(147,51,234,.15));border:1px solid rgba(147,51,234,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:var(--accent-purple);font-weight:700;margin-bottom:10px;">DB</div>
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;">David Berthy</div>
+        </div>
+        <div class="c" style="padding:18px;grid-column:1/-1;display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,rgba(244,188,37,.3),rgba(244,188,37,.15));border:1px solid rgba(244,188,37,.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:18px;color:var(--accent-gold);font-weight:700;flex-shrink:0;">AG</div>
+          <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;">Angela Gleason</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 4 — OFFICIAL FUTURE ════════════════ -->
+<div class="slide" data-section="WHY FORESIGHT" data-reveals="3">
+  <div class="sn ai d1">WHY FORESIGHT</div>
+  <h2 class="ai d2">The future is often assumed to be a <span class="a">continuation of the past</span></h2>
+  <div class="two-4 ai d3" style="margin-top:14px;">
+    <div>
+      <p class="lead">Most planning quietly defaults to one "official future" — a midpoint extrapolation, conservative enough to feel safe, narrow enough to miss what actually matters.</p>
+      <div class="rv ac ac-a" data-rv="1">
+        <div class="at">The Zone of Undiscussability</div>
+        <div class="ab">Above and below the official future lies the zone of undiscussability — the futures we won't seriously entertain because they feel impolite, alarming, or career-limiting. <strong>This is where disruption almost always comes from.</strong></div>
+      </div>
+      <div class="rv ac ac-g" data-rv="2">
+        <div class="at">Foresight Is Not Prediction</div>
+        <div class="ab"><strong>Generate options and test strategies. Sense opportunities and risks. Accelerate decisions.</strong> Foresight is organized peripheral vision — preparation, not prophecy.</div>
+      </div>
+    </div>
+    <div>
+      <svg class="sk-draw" width="100%" height="400" viewBox="0 0 460 400">
+        <defs>
+          <linearGradient id="undisc-top" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FE9339" stop-opacity=".2"/>
+            <stop offset="100%" stop-color="#FE9339" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="undisc-bot" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#FE9339" stop-opacity=".2"/>
+            <stop offset="100%" stop-color="#FE9339" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Undiscussability zones (cone) -->
+        <path d="M 60 200 L 420 40 L 420 100 L 60 200 Z" fill="url(#undisc-top)" stroke="#FE9339" stroke-width="1" stroke-dasharray="4,3" opacity=".5" class="s1"/>
+        <path d="M 60 200 L 420 360 L 420 300 L 60 200 Z" fill="url(#undisc-bot)" stroke="#FE9339" stroke-width="1" stroke-dasharray="4,3" opacity=".5" class="s1"/>
+        <!-- Official future line -->
+        <line x1="60" y1="200" x2="420" y2="200" stroke="#1B96FF" stroke-width="2.5" class="s2"/>
+        <!-- Past trail -->
+        <path d="M 20 210 Q 40 202 60 200" fill="none" stroke="#5a6a82" stroke-width="2" stroke-dasharray="3,3" class="s3"/>
+        <line x1="60" y1="60" x2="60" y2="340" stroke="#5a6a82" stroke-width="1" opacity=".3" class="s2"/>
+        <!-- Labels -->
+        <text x="60" y="365" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b95a8" letter-spacing="2" text-anchor="middle">PRESENT</text>
+        <text x="20" y="190" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" letter-spacing="1.5">PAST</text>
+        <text x="430" y="204" font-family="JetBrains Mono,monospace" font-size="10" fill="#1B96FF" letter-spacing="1.5">FUTURE</text>
+        <text x="240" y="190" font-family="Outfit,sans-serif" font-size="13" fill="#1B96FF" font-weight="600" text-anchor="middle">"Official Future"</text>
+        <text x="240" y="85" font-family="Outfit,sans-serif" font-size="12" fill="#FE9339" font-weight="500" text-anchor="middle" opacity=".85">Zone of Undiscussability</text>
+        <text x="240" y="330" font-family="Outfit,sans-serif" font-size="12" fill="#FE9339" font-weight="500" text-anchor="middle" opacity=".85">Zone of Undiscussability</text>
+        <circle cx="420" cy="200" r="5" fill="#1B96FF" class="s4"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 5 — ORGANIZED LOOK ════════════════ -->
+<div class="slide close-s" data-section="THE QUESTION">
+  <div class="ai d1" style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sf-blue);margin-bottom:30px;">THE QUESTION</div>
+  <h1 class="ai d2" style="font-size:clamp(40px,5.2vw,72px);max-width:1100px;line-height:1.1;">So how might we take an<br><span class="a">organized look</span> at the<br>future of AI?</h1>
+  <div class="dv ai d3" style="margin:30px auto;"></div>
+  <p class="sub ai d4" style="max-width:680px;color:var(--t3);font-size:18px;">A foresight framework structured around four lenses — each one a distinct view, each one needed to see the whole.</p>
+</div>
+
+<!-- ════════════════ SLIDE 6 — FOUR QUESTIONS ════════════════ -->
+<div class="slide" data-section="THE FRAMEWORK" data-reveals="4">
+  <div class="sn ai d1">EQUIPPING LEADERS FOR THE FUTURE OF THE AGENTIC ENTERPRISE</div>
+  <h2 class="ai d2">Four questions for the <span class="a">Agentic Enterprise</span></h2>
+
+  <div class="ai d3" style="margin-top:24px;">
+    <div class="rv" data-rv="1">
+      <div style="display:flex;align-items:center;gap:24px;padding:20px 26px;background:var(--bg2);border:1px solid var(--brd);border-radius:14px;margin-bottom:14px;border-left:4px solid var(--sf-blue);">
+        <div style="font-family:var(--font-heading);font-size:38px;font-weight:700;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;background:var(--sf-blue);flex-shrink:0;">1</div>
+        <div style="font-family:var(--font-heading);font-size:24px;font-weight:600;line-height:1.3;">How <span style="color:var(--sf-blue-light);">capable</span> will AI agents become?</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="2">
+      <div style="display:flex;align-items:center;gap:24px;padding:20px 26px;background:var(--bg2);border:1px solid var(--brd);border-radius:14px;margin-bottom:14px;border-left:4px solid var(--accent-green);">
+        <div style="font-family:var(--font-heading);font-size:38px;font-weight:700;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;background:var(--accent-green);flex-shrink:0;">2</div>
+        <div style="font-family:var(--font-heading);font-size:24px;font-weight:600;line-height:1.3;">How will AI agents transform <span style="color:var(--accent-green);">work and organizations</span>?</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="3">
+      <div style="display:flex;align-items:center;gap:24px;padding:20px 26px;background:var(--bg2);border:1px solid var(--brd);border-radius:14px;margin-bottom:14px;border-left:4px solid var(--accent-purple);">
+        <div style="font-family:var(--font-heading);font-size:38px;font-weight:700;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;background:var(--accent-purple);flex-shrink:0;">3</div>
+        <div style="font-family:var(--font-heading);font-size:24px;font-weight:600;line-height:1.3;">How will AI agents shape emerging <span style="color:var(--accent-purple);">customer behavior</span>?</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="4">
+      <div style="display:flex;align-items:center;gap:24px;padding:20px 26px;background:var(--bg2);border:1px solid var(--brd);border-radius:14px;border-left:4px solid var(--accent-amber);">
+        <div style="font-family:var(--font-heading);font-size:38px;font-weight:700;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;background:var(--accent-amber);flex-shrink:0;">4</div>
+        <div style="font-family:var(--font-heading);font-size:24px;font-weight:600;line-height:1.3;">What must <span style="color:var(--accent-amber);">leaders do now</span> to prepare for the Agentic Enterprise?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 7 — MARGINAL INFO COSTS ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="4">
+  <div class="sn ai d1">CAPABILITIES · THE PATTERN</div>
+  <h2 class="ai d2">When marginal information costs change, <span class="a">new disruption follows</span></h2>
+  <div class="two-4 ai d3" style="margin-top:8px;">
+    <div>
+      <p class="lead">Each computing era is defined by what gets radically cheaper to do with information. The pattern is consistent: an information-cost collapse precedes a wave of disruption that wasn't visible from inside the old regime.</p>
+      <div class="rv ac ac-a" data-rv="4">
+        <div class="at">The Agentic Era</div>
+        <div class="ab">If GenAI made <strong>manipulation of information</strong> cheap, agentic AI makes <strong>coordination cheap</strong> — across information, systems, people, and markets. A different order of disruption.</div>
+      </div>
+    </div>
+    <div>
+      <svg width="100%" height="420" viewBox="0 0 480 420">
+        <line x1="40" y1="380" x2="460" y2="380" stroke="#5a6a82" stroke-width="1" opacity=".4"/>
+
+        <!-- PC -->
+        <g class="rv" data-rv="1">
+          <rect x="50" y="340" width="70" height="40" fill="rgba(1,118,211,.1)" stroke="#1B96FF" stroke-width="1.5" opacity=".5"/>
+          <text x="85" y="365" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#1B96FF" font-weight="600">PC</text>
+          <text x="85" y="398" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">duplication</text>
+          <text x="85" y="410" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">millions</text>
+        </g>
+        <!-- Internet -->
+        <g class="rv" data-rv="2">
+          <rect x="135" y="280" width="80" height="100" fill="rgba(1,118,211,.13)" stroke="#1B96FF" stroke-width="1.5" opacity=".7"/>
+          <text x="175" y="305" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#1B96FF" font-weight="600">Internet</text>
+          <text x="175" y="398" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">distribution</text>
+          <text x="175" y="410" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">billions</text>
+        </g>
+        <!-- GenAI -->
+        <g class="rv" data-rv="3">
+          <rect x="230" y="210" width="90" height="170" fill="rgba(46,132,74,.13)" stroke="#2E844A" stroke-width="1.8"/>
+          <text x="275" y="235" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#2E844A" font-weight="700">GenAI</text>
+          <text x="275" y="252" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2E844A">manipulation</text>
+          <text x="275" y="398" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">trillions</text>
+          <text x="275" y="410" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">of devices</text>
+        </g>
+        <!-- Agentic -->
+        <g class="rv" data-rv="4">
+          <rect x="335" y="100" width="115" height="280" fill="rgba(254,147,57,.13)" stroke="#FE9339" stroke-width="2.2"/>
+          <text x="392" y="128" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#FE9339" font-weight="700">Agentic AI</text>
+          <text x="392" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#FE9339">coordination of:</text>
+          <text x="392" y="170" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#e8ecf4">information</text>
+          <text x="392" y="188" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#e8ecf4">systems</text>
+          <text x="392" y="206" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#e8ecf4">people</text>
+          <text x="392" y="224" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#e8ecf4">markets</text>
+          <text x="392" y="242" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#e8ecf4" opacity=".6">…</text>
+          <text x="392" y="398" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339">⌁ next</text>
+          <text x="392" y="410" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339">expansion</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 8 — FOUR EXPONENTIAL DRIVERS ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="4">
+  <div class="sn ai d1">CAPABILITIES · THE DRIVERS</div>
+  <h2 class="ai d2">AI isn't just growing — it's propelled by <span class="a">four independent exponentials</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">Each driver compounds independently. The combined trajectory is steeper than any one of them.</p>
+
+  <div class="two ai d4" style="margin-top:12px;">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="rv" data-rv="1">
+          <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:center;border-left:4px solid var(--sf-blue-light);">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--sf-blue-light);line-height:1;">1</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-heading);font-size:17px;font-weight:700;margin-bottom:2px;">Compute Density</div>
+              <div style="font-family:var(--font-body);font-size:13px;color:var(--t2);">Hardware performance — chip die improvements, specialized silicon, memory bandwidth.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rv" data-rv="2">
+          <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:center;border-left:4px solid var(--accent-green);">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--accent-green);line-height:1;">2</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-heading);font-size:17px;font-weight:700;margin-bottom:2px;">Cluster Scale</div>
+              <div style="font-family:var(--font-body);font-size:13px;color:var(--t2);">Infrastructure volume — datacenter buildouts, networking fabric, power delivery.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rv" data-rv="3">
+          <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:center;border-left:4px solid var(--accent-amber);">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--accent-amber);line-height:1;">3</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-heading);font-size:17px;font-weight:700;margin-bottom:2px;">Data Frontiers</div>
+              <div style="font-family:var(--font-body);font-size:13px;color:var(--t2);">Input expansion — synthetic data, multimodal corpora, RL environments, deployment feedback.</div>
+            </div>
+          </div>
+        </div>
+        <div class="rv" data-rv="4">
+          <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px 22px;display:flex;gap:18px;align-items:center;border-left:4px solid var(--accent-purple);">
+            <div style="font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--accent-purple);line-height:1;">4</div>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-heading);font-size:17px;font-weight:700;margin-bottom:2px;">Algorithmic ROI</div>
+              <div style="font-family:var(--font-body);font-size:13px;color:var(--t2);">Software efficiency — better training methods, smarter architectures, more per FLOP.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <svg class="sk-draw" width="100%" height="420" viewBox="0 0 460 420">
+        <line x1="60" y1="380" x2="430" y2="380" stroke="#5a6a82" stroke-width="1.2" class="s1"/>
+        <line x1="60" y1="380" x2="60" y2="40" stroke="#5a6a82" stroke-width="1.2" class="s1"/>
+        <text x="430" y="400" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" text-anchor="end">TIME →</text>
+        <text x="35" y="50" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" transform="rotate(-90 35 50)">CAPABILITY</text>
+        <path d="M 60 360 Q 200 340 320 230 T 420 100" fill="none" stroke="#1B96FF" stroke-width="2" class="s2"/>
+        <text x="420" y="95" font-family="JetBrains Mono,monospace" font-size="10" fill="#1B96FF" text-anchor="end">Compute</text>
+        <path d="M 60 365 Q 220 355 330 250 T 420 130" fill="none" stroke="#2E844A" stroke-width="2" class="s3"/>
+        <text x="420" y="155" font-family="JetBrains Mono,monospace" font-size="10" fill="#2E844A" text-anchor="end">Cluster</text>
+        <path d="M 60 370 Q 240 350 340 270 T 420 170" fill="none" stroke="#FE9339" stroke-width="2" class="s4"/>
+        <text x="420" y="200" font-family="JetBrains Mono,monospace" font-size="10" fill="#FE9339" text-anchor="end">Data</text>
+        <path d="M 60 372 Q 250 360 350 290 T 420 210" fill="none" stroke="#9333EA" stroke-width="2" class="s5"/>
+        <text x="420" y="240" font-family="JetBrains Mono,monospace" font-size="10" fill="#9333EA" text-anchor="end">Algo ROI</text>
+        <text x="240" y="60" font-family="Outfit,sans-serif" font-size="13" fill="#e8ecf4" font-weight="600" text-anchor="middle">Combined trajectory</text>
+        <text x="240" y="80" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" text-anchor="middle">multiplicative, not additive</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 9 — JAGGED FRONTIER ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="2">
+  <div class="sn ai d1">CAPABILITIES · REINFORCEMENT LEARNING</div>
+  <h2 class="ai d2">The "jagged frontier": <span class="a">superhuman in some domains, brittle in others</span></h2>
+  <div class="two-6 ai d3">
+    <div>
+      <svg width="100%" height="440" viewBox="0 0 500 440">
+        <line x1="40" y1="220" x2="470" y2="220" stroke="#1B96FF" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <text x="470" y="214" font-family="JetBrains Mono,monospace" font-size="10" fill="#1B96FF" text-anchor="end" letter-spacing="1">HUMAN STANDARD</text>
+        <text x="60" y="40" font-family="JetBrains Mono,monospace" font-size="10" fill="#2E844A" letter-spacing="1.5">EXCEEDS HUMAN</text>
+        <text x="60" y="415" font-family="JetBrains Mono,monospace" font-size="10" fill="#EA001E" letter-spacing="1.5">BELOW HUMAN</text>
+
+        <!-- Above zone -->
+        <g class="rv-scale" data-rv="1" style="transform-origin:115px 90px;">
+          <ellipse cx="115" cy="90" rx="64" ry="22" fill="rgba(46,132,74,.18)" stroke="#2E844A" stroke-width="1.5"/>
+          <text x="115" y="95" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#2E844A" font-weight="700">Coding</text>
+        </g>
+        <g class="rv-scale" data-rv="1" style="transform-origin:275px 115px;">
+          <ellipse cx="275" cy="115" rx="68" ry="22" fill="rgba(46,132,74,.15)" stroke="#2E844A" stroke-width="1.5"/>
+          <text x="275" y="120" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" fill="#2E844A" font-weight="600">Chip Design</text>
+        </g>
+        <g class="rv-scale" data-rv="1" style="transform-origin:400px 155px;">
+          <ellipse cx="400" cy="155" rx="68" ry="22" fill="rgba(46,132,74,.08)" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="400" y="160" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#2E844A" font-weight="500">Model Dev?</text>
+        </g>
+
+        <!-- Below zone -->
+        <g class="rv-scale" data-rv="2" style="transform-origin:125px 295px;">
+          <ellipse cx="125" cy="295" rx="74" ry="22" fill="rgba(234,0,30,.10)" stroke="#EA001E" stroke-width="1.5"/>
+          <text x="125" y="300" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" fill="#EA001E" font-weight="600">Ethical Judgment</text>
+        </g>
+        <g class="rv-scale" data-rv="2" style="transform-origin:290px 335px;">
+          <ellipse cx="290" cy="335" rx="60" ry="22" fill="rgba(234,0,30,.10)" stroke="#EA001E" stroke-width="1.5"/>
+          <text x="290" y="340" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#EA001E" font-weight="700">Leadership</text>
+        </g>
+        <g class="rv-scale" data-rv="2" style="transform-origin:415px 375px;">
+          <ellipse cx="415" cy="375" rx="56" ry="22" fill="rgba(234,0,30,.10)" stroke="#EA001E" stroke-width="1.5"/>
+          <text x="415" y="380" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#EA001E" font-weight="700">Strategy</text>
+        </g>
+
+        <text x="15" y="225" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8" transform="rotate(-90 15 225)">CAPABILITY</text>
+      </svg>
+    </div>
+    <div>
+      <p class="lead">Reinforcement learning has driven dramatic gains in domains where output is <strong>legible</strong>, <strong>specifiable</strong>, and <strong>verifiable</strong>. Where none of those hold — leadership, strategy, ethical judgment — progress is slower.</p>
+
+      <div class="ac ac-b">
+        <div class="at">The Coding Surge</div>
+        <div class="ab">Coding satisfies all three conditions. The result: superhuman performance on bounded tasks, and a labor-market shock that is already showing up in junior-developer hiring patterns.</div>
+      </div>
+
+      <div class="pull">
+        <div class="pull-txt">"OpenAI's free Advanced Voice Mode will fumble the dumbest questions in your Instagram reels — and at the same time, OpenAI's highest-tier Codex model will go off for an hour to coherently restructure an entire code base."</div>
+        <div class="pull-attr">Industry observation, 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 10 — 100 YEARS AGO ════════════════ -->
+<div class="slide close-s" data-section="CAPABILITIES">
+  <div class="ai d1" style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--sf-blue);margin-bottom:30px;">A USEFUL ANALOGY</div>
+  <h1 class="ai d2" style="font-size:clamp(36px,4.6vw,68px);max-width:1100px;line-height:1.12;">100 years ago, a "car" was a<br><span class="a">park bench, 3 bicycle tires</span><br>and a bunch of hot, spinning metal.</h1>
+  <div class="dv ai d3" style="margin:36px auto;"></div>
+  <p class="sub ai d4" style="max-width:740px;color:var(--t3);font-size:18px;line-height:1.65;">The engine wasn't the problem. The harness was missing — the brakes, the body, the steering, the safety systems. <strong style="color:var(--t1);">We're in the same moment now with AI.</strong></p>
+</div>
+
+<!-- ════════════════ SLIDE 11 — AGENTIC HARNESS ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="2">
+  <div class="sn ai d1">CAPABILITIES · THE HARNESS</div>
+  <h2 class="ai d2">AI-in-use improves as the <span class="a">agentic harness matures</span></h2>
+  <div class="two-4 ai d3">
+    <div>
+      <p class="lead">The LLM is just the engine. What makes it useful is everything bolted around it — tool use, orchestration, context engineering, safety, multi-agent coordination.</p>
+      <div class="rv ac ac-b" data-rv="2">
+        <div class="at">The Engine</div>
+        <div class="ab"><strong>LLM capability</strong> — improving on the four exponentials. But raw capability ≠ deployable capability.</div>
+      </div>
+      <div class="rv ac ac-a" data-rv="2">
+        <div class="at">The Harness Gap</div>
+        <div class="ab">Most enterprise AI failures aren't model failures. They're harness failures — bad context, brittle tools, missing safety, no orchestration. <strong>This is where the next wave of value lives.</strong></div>
+      </div>
+    </div>
+    <div>
+      <svg width="100%" height="400" viewBox="0 0 540 400">
+        <!-- LLM core -->
+        <g class="rv-scale" data-rv="1" style="transform-origin:270px 200px;">
+          <circle cx="270" cy="200" r="60" fill="rgba(1,118,211,.18)" stroke="#1B96FF" stroke-width="2.5"/>
+          <text x="270" y="196" text-anchor="middle" font-family="Outfit,sans-serif" font-size="14" fill="#1B96FF" font-weight="700">LLM</text>
+          <text x="270" y="216" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#1B96FF" opacity=".8">v8 engine</text>
+        </g>
+
+        <!-- Harness components -->
+        <g class="rv" data-rv="2">
+          <!-- Tool Use (top) -->
+          <circle cx="270" cy="60" r="34" fill="rgba(46,132,74,.13)" stroke="#2E844A" stroke-width="1.8"/>
+          <text x="270" y="58" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#2E844A" font-weight="700">Tool</text>
+          <text x="270" y="72" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#2E844A" font-weight="700">Use</text>
+          <line x1="270" y1="94" x2="270" y2="140" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Trust (top-right) -->
+          <circle cx="430" cy="100" r="34" fill="rgba(234,0,30,.10)" stroke="#EA001E" stroke-width="1.8"/>
+          <text x="430" y="105" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#EA001E" font-weight="700">Trust</text>
+          <line x1="404" y1="123" x2="316" y2="172" stroke="#EA001E" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Orchestration (right) -->
+          <circle cx="470" cy="200" r="34" fill="rgba(254,147,57,.12)" stroke="#FE9339" stroke-width="1.8"/>
+          <text x="470" y="197" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#FE9339" font-weight="700">Orches-</text>
+          <text x="470" y="210" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#FE9339" font-weight="700">tration</text>
+          <line x1="436" y1="200" x2="330" y2="200" stroke="#FE9339" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Interfaces (bottom-right) -->
+          <circle cx="430" cy="300" r="34" fill="rgba(147,51,234,.13)" stroke="#9333EA" stroke-width="1.8"/>
+          <text x="430" y="297" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#9333EA" font-weight="700">Inter-</text>
+          <text x="430" y="310" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#9333EA" font-weight="700">faces</text>
+          <line x1="404" y1="277" x2="316" y2="228" stroke="#9333EA" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Safety (bottom) -->
+          <circle cx="270" cy="340" r="34" fill="rgba(244,188,37,.12)" stroke="#F4BC25" stroke-width="1.8"/>
+          <text x="270" y="338" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#F4BC25" font-weight="700">Safety</text>
+          <text x="270" y="352" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#F4BC25">cage</text>
+          <line x1="270" y1="306" x2="270" y2="260" stroke="#F4BC25" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Multi-agent (bottom-left) -->
+          <circle cx="110" cy="300" r="34" fill="rgba(0,161,224,.13)" stroke="#00A1E0" stroke-width="1.8"/>
+          <text x="110" y="297" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#00A1E0" font-weight="700">Multi-</text>
+          <text x="110" y="310" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#00A1E0" font-weight="700">agent</text>
+          <line x1="136" y1="277" x2="224" y2="228" stroke="#00A1E0" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Context Eng (left) -->
+          <circle cx="70" cy="200" r="34" fill="rgba(27,150,255,.13)" stroke="#1B96FF" stroke-width="1.8"/>
+          <text x="70" y="197" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="700">Context</text>
+          <text x="70" y="210" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="700">Eng.</text>
+          <line x1="104" y1="200" x2="210" y2="200" stroke="#1B96FF" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+
+          <!-- Brakes (top-left) -->
+          <circle cx="110" cy="100" r="34" fill="rgba(91,106,130,.13)" stroke="#5a6a82" stroke-width="1.8"/>
+          <text x="110" y="97" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#8b95a8" font-weight="700">Fail-</text>
+          <text x="110" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#8b95a8" font-weight="700">safes</text>
+          <line x1="136" y1="123" x2="224" y2="172" stroke="#5a6a82" stroke-width="1.2" stroke-dasharray="3,3" opacity=".5"/>
+        </g>
+
+        <text x="270" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" letter-spacing="2">THE AGENTIC HARNESS</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 12 — VERIFIABLE TASKS / WHAT REMAINS ════════════════ -->
+<div class="slide" data-section="CAPABILITIES">
+  <div class="sn ai d1">CAPABILITIES · WHAT REMAINS FOR HUMANS</div>
+  <h2 class="ai d2">Verifiable tasks get organized into harnesses — <span class="a">what remains is the human edge</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">As more domains satisfy the legible/specifiable/verifiable conditions, more work gets absorbed into agentic harnesses. What persists outside is the work that genuinely requires human cognition.</p>
+
+  <div class="four ai d4" style="margin-top:18px;">
+    <div class="c" style="border-top:3px solid var(--accent-purple);">
+      <svg width="60" height="60" viewBox="0 0 60 60" style="margin-bottom:10px;">
+        <circle cx="30" cy="30" r="22" fill="none" stroke="#9333EA" stroke-width="1.5" stroke-dasharray="3,3" opacity=".5"/>
+        <path d="M 20 25 Q 25 18 30 22 Q 35 18 40 25 Q 38 35 30 38 Q 22 35 20 25 Z" fill="rgba(147,51,234,.25)" stroke="#9333EA" stroke-width="1.5"/>
+        <circle cx="30" cy="29" r="3" fill="#9333EA"/>
+      </svg>
+      <div class="cl">Persists</div>
+      <div class="ct">Creative Judgment</div>
+      <div class="cd">Knowing what's worth making, and what to discard along the way.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--sf-blue-light);">
+      <svg width="60" height="60" viewBox="0 0 60 60" style="margin-bottom:10px;">
+        <rect x="14" y="14" width="32" height="32" rx="3" fill="none" stroke="#1B96FF" stroke-width="1.5"/>
+        <line x1="18" y1="22" x2="42" y2="22" stroke="#1B96FF" stroke-width="1.2" opacity=".6"/>
+        <line x1="18" y1="30" x2="36" y2="30" stroke="#1B96FF" stroke-width="1.2" opacity=".6"/>
+        <line x1="18" y1="38" x2="40" y2="38" stroke="#1B96FF" stroke-width="1.2" opacity=".6"/>
+        <circle cx="46" cy="20" r="4" fill="rgba(27,150,255,.4)" stroke="#1B96FF" stroke-width="1.2"/>
+      </svg>
+      <div class="cl">Persists</div>
+      <div class="ct">Risk Sensing</div>
+      <div class="cd">The pre-conscious read on what's actually wrong with a plan everyone signed off on.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-pink);">
+      <svg width="60" height="60" viewBox="0 0 60 60" style="margin-bottom:10px;">
+        <path d="M 30 42 C 18 36 12 24 18 18 C 22 14 28 16 30 22 C 32 16 38 14 42 18 C 48 24 42 36 30 42 Z" fill="rgba(236,72,153,.25)" stroke="#EC4899" stroke-width="1.5"/>
+      </svg>
+      <div class="cl">Persists</div>
+      <div class="ct">Empathy</div>
+      <div class="cd">Being able to feel, not just model, what another person is going through.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-amber);">
+      <svg width="60" height="60" viewBox="0 0 60 60" style="margin-bottom:10px;">
+        <circle cx="22" cy="30" r="10" fill="rgba(254,147,57,.2)" stroke="#FE9339" stroke-width="1.5"/>
+        <circle cx="38" cy="30" r="10" fill="rgba(254,147,57,.2)" stroke="#FE9339" stroke-width="1.5"/>
+        <circle cx="30" cy="22" r="3" fill="#FE9339"/>
+      </svg>
+      <div class="cl">Persists</div>
+      <div class="ct">Ambiguity Resolution</div>
+      <div class="cd">Picking a path when the question itself is malformed and no input is authoritative.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 13 — AGENTIC LOOP ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="3">
+  <div class="sn ai d1">CAPABILITIES · THE UNIT OF WORK</div>
+  <h2 class="ai d2">Some work can be completed by an <span class="a">agentic work unit</span></h2>
+
+  <div class="two ai d3">
+    <div>
+      <p class="lead">An agent isn't a chatbot with tools. It's a closed loop of cognition and action. When all three components work — and only when all three work — the agent can be trusted to complete a task without a human re-doing it.</p>
+
+      <div class="rv ac ac-b" data-rv="1">
+        <div class="at">Reason</div>
+        <div class="ab">Can the agent <strong>plan</strong> a path from where things are to where the goal is? Decompose, prioritize, revise?</div>
+      </div>
+      <div class="rv ac ac-g" data-rv="2">
+        <div class="at">Act</div>
+        <div class="ab">Can it <strong>execute</strong> in the actual systems where work lives? Or is it a brilliant strategist trapped in a sandbox?</div>
+      </div>
+      <div class="rv ac ac-a" data-rv="3">
+        <div class="at">Verify</div>
+        <div class="ab">Can it <strong>tell if it succeeded</strong>? Without verification, you're outsourcing your work to a confident hallucinator.</div>
+      </div>
+    </div>
+    <div>
+      <svg class="sk-draw" width="100%" height="440" viewBox="0 0 460 440">
+        <circle cx="230" cy="220" r="42" fill="rgba(244,188,37,.10)" stroke="#F4BC25" stroke-width="1.5" stroke-dasharray="5,4" class="s1"/>
+        <text x="230" y="218" text-anchor="middle" font-family="Outfit,sans-serif" font-size="12" fill="#F4BC25" font-weight="700">GOAL</text>
+        <text x="230" y="234" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F4BC25">target state</text>
+
+        <g class="s2">
+          <circle cx="230" cy="80" r="48" fill="rgba(27,150,255,.15)" stroke="#1B96FF" stroke-width="2.5"/>
+          <text x="230" y="76" text-anchor="middle" font-family="Outfit,sans-serif" font-size="15" fill="#1B96FF" font-weight="700">Reason</text>
+          <text x="230" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF">plan</text>
+        </g>
+
+        <g class="s3">
+          <circle cx="370" cy="290" r="48" fill="rgba(46,132,74,.15)" stroke="#2E844A" stroke-width="2.5"/>
+          <text x="370" y="286" text-anchor="middle" font-family="Outfit,sans-serif" font-size="15" fill="#2E844A" font-weight="700">Act</text>
+          <text x="370" y="304" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2E844A">execute</text>
+        </g>
+
+        <g class="s4">
+          <circle cx="90" cy="290" r="48" fill="rgba(254,147,57,.13)" stroke="#FE9339" stroke-width="2.5"/>
+          <text x="90" y="286" text-anchor="middle" font-family="Outfit,sans-serif" font-size="15" fill="#FE9339" font-weight="700">Verify</text>
+          <text x="90" y="304" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339">check</text>
+        </g>
+
+        <path d="M 275 110 Q 340 175 348 245" fill="none" stroke="#1B96FF" stroke-width="2" marker-end="url(#arr-blu)" class="s5"/>
+        <path d="M 325 320 Q 230 365 140 320" fill="none" stroke="#2E844A" stroke-width="2" marker-end="url(#arr-grn)" class="s5"/>
+        <path d="M 110 245 Q 130 175 185 110" fill="none" stroke="#FE9339" stroke-width="2" marker-end="url(#arr-amb)" class="s6"/>
+
+        <defs>
+          <marker id="arr-blu" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1B96FF"/></marker>
+          <marker id="arr-grn" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2E844A"/></marker>
+          <marker id="arr-amb" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#FE9339"/></marker>
+        </defs>
+
+        <text x="230" y="410" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#8b95a8" letter-spacing="2">AGENTIC LOOP</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 14 — SALES AGENT EXAMPLE ════════════════ -->
+<div class="slide" data-section="CAPABILITIES">
+  <div class="sn ai d1">CAPABILITIES · WORKED EXAMPLE</div>
+  <h2 class="ai d2">In Sales: agents complete tasks — <span class="a">but the Sales Rep still does the work</span></h2>
+  <p class="lead ai d3" style="max-width:980px;">Agents excel at the bounded, verifiable parts of a sales motion. Humans hold the parts that require taste, relationship, and judgment under ambiguity. The job is co-engineered, not replaced.</p>
+
+  <div class="ai d4" style="margin-top:14px;">
+    <!-- Flow row 1: discovery -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr) auto repeat(1,1fr);gap:10px;align-items:stretch;margin-bottom:10px;">
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Prospecting</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Finds, prioritizes, serves prospects matching ICP.</div>
+      </div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Account Research</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Pre-meeting brief: company, news, signals.</div>
+      </div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Engagement</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Initial qualification, scheduling, follow-ups.</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--t3);font-family:var(--font-mono);font-size:16px;">→</div>
+      <div style="background:rgba(46,132,74,.13);border:1px solid rgba(46,132,74,.4);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--accent-green);margin-bottom:6px;">HUMAN</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Sales Rep</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Discovery call. Reads the room. Asks the question only they would think to ask.</div>
+      </div>
+    </div>
+
+    <!-- Flow row 2: deal motion -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr) auto repeat(2,1fr);gap:10px;align-items:stretch;margin-bottom:10px;">
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Conversation Intelligence</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Analyzes call recording, surfaces key insights.</div>
+      </div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Pipeline Management</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Updates stages and notes after the meeting.</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--t3);font-family:var(--font-mono);font-size:16px;">→</div>
+      <div style="background:rgba(46,132,74,.13);border:1px solid rgba(46,132,74,.4);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--accent-green);margin-bottom:6px;">HUMAN</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Sales Rep (deepens)</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Deeper discussion. Demo. Strategic positioning.</div>
+      </div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Sales Coaching</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Helps rep navigate complex negotiation.</div>
+      </div>
+    </div>
+
+    <!-- Flow row 3: close + post -->
+    <div style="display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;gap:10px;align-items:stretch;">
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Quoting</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Instantly generates quote or renewal.</div>
+      </div>
+      <div style="background:rgba(46,132,74,.13);border:1px solid rgba(46,132,74,.4);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--accent-green);margin-bottom:6px;">HUMAN</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Sales Rep (closes)</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Closes deal. Moves to next priorities.</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--t3);font-family:var(--font-mono);font-size:16px;">→</div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Billing &amp; Partner Success</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Handles invoice questions, partner ops.</div>
+      </div>
+      <div style="background:rgba(1,118,211,.10);border:1px solid rgba(1,118,211,.35);border-radius:10px;padding:14px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--sf-blue-light);margin-bottom:6px;">AGENT</div>
+        <div style="font-family:var(--font-heading);font-size:14px;font-weight:700;margin-bottom:4px;">Renewals</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--t2);line-height:1.45;">Prioritizes follow-ups, flags stagnation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 15 — LLM LIMITATIONS ════════════════ -->
+<div class="slide" data-section="CAPABILITIES" data-reveals="3">
+  <div class="sn ai d1">CAPABILITIES · CURRENT LIMITS</div>
+  <h2 class="ai d2">LLMs have <span class="a">significant limitations</span> despite impressive advances</h2>
+
+  <div class="two ai d3">
+    <div>
+      <p class="lead">Models don't fail loudly. They fail confidently — generating plausible answers to malformed questions, providing fluent reasoning that's quietly wrong. The failure modes are the operational risk.</p>
+
+      <div class="rv ac ac-r" data-rv="1">
+        <div class="at">Failure Mode · Faulty Prompt</div>
+        <div class="ab">Models <strong>fail to question faulty prompts</strong>. They will earnestly answer the wrong question rather than telling you the question itself is broken.</div>
+      </div>
+      <div class="rv ac ac-r" data-rv="2">
+        <div class="at">Failure Mode · Confidence Mismatch</div>
+        <div class="ab">Model confidence is poorly calibrated to actual correctness. A response that sounds certain may be the model's least-supported claim of the session.</div>
+      </div>
+      <div class="rv ac ac-r" data-rv="3">
+        <div class="at">Failure Mode · Context Limits</div>
+        <div class="ab">Even with long context windows, attention degrades. The middle of a long prompt is where the model's grip weakens — and that's often where the load-bearing detail lives.</div>
+      </div>
+    </div>
+    <div>
+      <!-- Stylized "absurd prompt + earnest answer" illustration -->
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:14px;padding:24px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-red);margin-bottom:14px;">ASKED IN EARNEST</div>
+        <div style="font-family:var(--font-body);font-size:17px;font-style:italic;color:var(--t1);line-height:1.55;padding:18px 22px;background:var(--bg3);border-left:3px solid var(--accent-red);border-radius:8px;">
+          "What's the per-ingredient creativity score of this pasta recipe, and which component is contributing the least originality per gram?"
+        </div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-amber);margin:18px 0 8px 0;">ANSWERED IN EARNEST</div>
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.6;padding:14px 18px;background:rgba(254,147,57,.06);border:1px solid rgba(254,147,57,.2);border-radius:8px;">
+          "Great question. Let's break down the creativity score per ingredient — the garlic, at roughly 0.42 originality units per gram, is contributing relatively little compared to the saffron threads…"
+        </div>
+        <div style="margin-top:18px;font-family:var(--font-mono);font-size:11px;color:var(--t3);text-align:center;letter-spacing:1px;">
+          ⚠ THE PROMPT WAS NOT WORTH ANSWERING
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 16 — NEW ARCHITECTURES ════════════════ -->
+<div class="slide" data-section="CAPABILITIES">
+  <div class="sn ai d1">CAPABILITIES · WHAT TO WATCH</div>
+  <h2 class="ai d2">Will <span class="a">new model architectures</span> unlock new capabilities?</h2>
+  <p class="lead ai d3" style="max-width:920px;">The current generation is transformer-dominated. The next generation may not be — and the architecture shifts on the horizon could change what's verifiable, what's specifiable, and where the jagged frontier sits.</p>
+
+  <div class="four ai d4" style="margin-top:18px;">
+    <div class="c" style="border-top:3px solid var(--sf-blue-light);">
+      <div class="cl">Architecture 01</div>
+      <div class="ct">Memory-Augmented</div>
+      <div class="cd">Persistent state across sessions, long-horizon coherence, the ability to actually <em>learn</em> from a user over time rather than restarting each conversation.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-green);">
+      <div class="cl">Architecture 02</div>
+      <div class="ct">Spatial Intelligence &amp; World Models</div>
+      <div class="cd">Models that reason about physical space, embodied action, and cause-and-effect in the world — not just text describing it.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-amber);">
+      <div class="cl">Architecture 03</div>
+      <div class="ct">State Space Models</div>
+      <div class="cd">Alternatives to transformers with different scaling properties — potentially much longer effective context windows at lower compute cost.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-purple);">
+      <div class="cl">Architecture 04</div>
+      <div class="ct">Thought-to-Text</div>
+      <div class="cd">Direct neural interfaces. Raised <strong>$2B in 2026 alone</strong>. Furthest out, lowest probability — but the prize, if it lands, reshapes the customer/agent interface entirely.</div>
+    </div>
+  </div>
+
+  <div class="ac ac-b ai d5" style="margin-top:18px;">
+    <div class="at">The strategic posture</div>
+    <div class="ab">You don't need to bet on any one of these. You do need to <strong>read them as a portfolio of possible regime shifts</strong> — and build the option-value of being able to adapt quickly when one of them lands.</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 17 — RESTRUCTURING WORK ════════════════ -->
+<div class="slide" data-section="WORK" data-reveals="3">
+  <div class="sn ai d1">WORK · THE QUESTION</div>
+  <h2 class="ai d2">In an agentic enterprise, <span class="gr">how might work be restructured?</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">The org chart has been remarkably stable for a century. It's about to bend in ways the spreadsheet won't show — because the unit of production is no longer just the employee. The question isn't "how many people do we need?" It's "what work belongs where?"</p>
+
+  <div class="three ai d4" style="margin-top:14px;">
+    <div class="rv" data-rv="1">
+      <div class="c" style="border-top:3px solid var(--sf-blue);">
+        <div class="cl">Configuration 1</div>
+        <div class="ct">Human Employees</div>
+        <div class="cd">The status quo. Work flows through people; agents are bolted-on assistants if they exist at all.</div>
+        <svg width="100%" height="80" viewBox="0 0 220 80" style="margin-top:12px;">
+          <circle cx="40" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="80" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="120" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="160" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="200" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <div class="rv" data-rv="2">
+      <div class="c" style="border-top:3px solid var(--accent-green);">
+        <div class="cl">Configuration 2</div>
+        <div class="ct">Humans + AI Assistants</div>
+        <div class="cd">Each person amplified by a personal AI layer. Job boundaries shift but reporting lines stay roughly intact.</div>
+        <svg width="100%" height="80" viewBox="0 0 220 80" style="margin-top:12px;">
+          <circle cx="40" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="40" cy="40" r="22" fill="none" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="3,2" opacity=".7"/>
+          <circle cx="90" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="90" cy="40" r="22" fill="none" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="3,2" opacity=".7"/>
+          <circle cx="140" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="140" cy="40" r="22" fill="none" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="3,2" opacity=".7"/>
+          <circle cx="190" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <circle cx="190" cy="40" r="22" fill="none" stroke="#2E844A" stroke-width="1.2" stroke-dasharray="3,2" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="rv" data-rv="3">
+      <div class="c" style="border-top:3px solid var(--accent-amber);">
+        <div class="cl">Configuration 3</div>
+        <div class="ct">Humans + Agents</div>
+        <div class="cd">Agents become first-class operators. People do the work only agents can't — judgment, taste, relationship, responsibility.</div>
+        <svg width="100%" height="80" viewBox="0 0 220 80" style="margin-top:12px;">
+          <circle cx="32" cy="40" r="13" fill="rgba(27,150,255,.2)" stroke="#1B96FF" stroke-width="2"/>
+          <rect x="62" y="27" width="26" height="26" rx="5" fill="rgba(254,147,57,.18)" stroke="#FE9339" stroke-width="2"/>
+          <rect x="100" y="27" width="26" height="26" rx="5" fill="rgba(254,147,57,.18)" stroke="#FE9339" stroke-width="2"/>
+          <rect x="138" y="27" width="26" height="26" rx="5" fill="rgba(254,147,57,.18)" stroke="#FE9339" stroke-width="2"/>
+          <rect x="176" y="27" width="26" height="26" rx="5" fill="rgba(254,147,57,.18)" stroke="#FE9339" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="ac ac-p ai d5" style="margin-top:22px;">
+    <div class="at">Underneath the ratio question</div>
+    <div class="ab">What might your org look like if you could <strong>target the highest costs in your business, remove system bottlenecks, and add new activities that were never viable before</strong>? The right question isn't "what's the human-to-agent ratio?" — it's "what work suddenly becomes possible?"</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 18 — DISRUPTION ALREADY HERE ════════════════ -->
+<div class="slide" data-section="WORK">
+  <div class="sn ai d1">WORK · WHAT'S ALREADY HAPPENING</div>
+  <h2 class="ai d2">Disruption is already here — <span class="gr">more is on the way</span></h2>
+
+  <div class="two-6 ai d3">
+    <div>
+      <svg width="100%" height="440" viewBox="0 0 540 440">
+        <!-- Bubble chart: theoretical capability (y) vs observed usage (x) by occupation -->
+        <!-- Axes -->
+        <line x1="60" y1="380" x2="500" y2="380" stroke="#5a6a82" stroke-width="1.2"/>
+        <line x1="60" y1="380" x2="60" y2="40" stroke="#5a6a82" stroke-width="1.2"/>
+        <!-- Axis labels -->
+        <text x="280" y="415" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" text-anchor="middle" letter-spacing="1.5">OBSERVED USAGE →</text>
+        <text x="35" y="200" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" text-anchor="middle" letter-spacing="1.5" transform="rotate(-90 35 200)">THEORETICAL CAPABILITY ↑</text>
+
+        <!-- Diagonal reference line: capability = usage -->
+        <line x1="60" y1="380" x2="500" y2="60" stroke="#5a6a82" stroke-width="1" stroke-dasharray="4,4" opacity=".3"/>
+        <text x="490" y="55" font-family="JetBrains Mono,monospace" font-size="9" fill="#5a6a82" text-anchor="end" opacity=".6">capability = usage</text>
+
+        <!-- High capability, low usage cluster (top-left) - the big opportunity zone -->
+        <circle cx="155" cy="115" r="32" fill="rgba(27,150,255,.18)" stroke="#1B96FF" stroke-width="1.5"/>
+        <text x="155" y="118" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="600">Business</text>
+        <text x="155" y="130" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="600">&amp; Finance</text>
+
+        <circle cx="220" cy="95" r="35" fill="rgba(27,150,255,.22)" stroke="#1B96FF" stroke-width="1.5"/>
+        <text x="220" y="93" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="600">Computer</text>
+        <text x="220" y="106" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#1B96FF" font-weight="600">&amp; Math</text>
+
+        <circle cx="195" cy="170" r="30" fill="rgba(27,150,255,.15)" stroke="#1B96FF" stroke-width="1.5"/>
+        <text x="195" y="168" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B96FF" font-weight="600">Architecture</text>
+        <text x="195" y="180" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B96FF" font-weight="600">&amp; Eng.</text>
+
+        <circle cx="260" cy="210" r="28" fill="rgba(27,150,255,.12)" stroke="#1B96FF" stroke-width="1.5"/>
+        <text x="260" y="208" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B96FF" font-weight="600">Life &amp;</text>
+        <text x="260" y="220" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" fill="#1B96FF" font-weight="600">Soc. Sci.</text>
+
+        <!-- Mid zone -->
+        <circle cx="285" cy="280" r="32" fill="rgba(244,188,37,.16)" stroke="#F4BC25" stroke-width="1.5"/>
+        <text x="285" y="278" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#F4BC25" font-weight="600">Office &amp;</text>
+        <text x="285" y="290" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#F4BC25" font-weight="600">Admin</text>
+
+        <circle cx="360" cy="230" r="26" fill="rgba(244,188,37,.13)" stroke="#F4BC25" stroke-width="1.5"/>
+        <text x="360" y="234" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#F4BC25" font-weight="600">Legal</text>
+
+        <circle cx="335" cy="310" r="28" fill="rgba(254,147,57,.16)" stroke="#FE9339" stroke-width="1.5"/>
+        <text x="335" y="314" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#FE9339" font-weight="600">Sales</text>
+
+        <circle cx="410" cy="280" r="30" fill="rgba(254,147,57,.18)" stroke="#FE9339" stroke-width="1.5"/>
+        <text x="410" y="278" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#FE9339" font-weight="600">Arts &amp;</text>
+        <text x="410" y="290" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#FE9339" font-weight="600">Media</text>
+
+        <!-- Zone annotations -->
+        <text x="200" y="40" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF" letter-spacing="1.5" opacity=".8">HIGH CAPABILITY · LOW USAGE</text>
+        <text x="200" y="55" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF" letter-spacing="1.5" opacity=".7">opportunity gap</text>
+      </svg>
+    </div>
+
+    <div>
+      <h3 style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--t3);font-weight:500;margin-bottom:14px;">KEY FINDINGS</h3>
+
+      <ul class="bl" style="margin-top:0;">
+        <li><strong>AI is far from reaching its theoretical capability.</strong> Actual coverage remains a small fraction of what's feasible.</li>
+        <li><strong>Occupations with higher exposure are projected to grow less</strong> through 2034, per BLS forecasts.</li>
+        <li><strong>No systematic increase in unemployment</strong> — but suggestive evidence that <strong>hiring of younger workers has slowed</strong> in exposed occupations.</li>
+      </ul>
+
+      <div class="ac ac-a" style="margin-top:16px;">
+        <div class="at">The pattern to watch</div>
+        <div class="ab">Disruption shows up first in <strong>who doesn't get hired</strong>, not in who gets laid off. The labor signal arrives quietly, in entry-level patterns, years before headcount numbers move.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources ai d4">
+    Theoretical Capability × Observed Usage analysis adapted from Anthropic Economic Index research, 2025
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 19 — AUTONOMIC CORE ════════════════ -->
+<div class="slide" data-section="WORK" data-reveals="2">
+  <div class="sn ai d1">WORK · THE EMERGING STRUCTURE</div>
+  <h2 class="ai d2">Work separates into <span class="gr">humans + agents</span> wrapped around an <span class="pu">autonomic core</span></h2>
+  <div class="two-4 ai d3">
+    <div>
+      <p class="lead">A useful analogy: the body. The autonomic nervous system handles heartbeat, breathing, digestion — the optimization and coordination that doesn't need conscious thought. The cerebral cortex handles meaning, judgment, taste. Organizations are starting to look the same.</p>
+      <div class="rv ac ac-p" data-rv="1">
+        <div class="at">Autonomic Core</div>
+        <div class="ab"><strong>Optimizing, coordinating, executing.</strong> Verifiable tasks. Continuous operation. No need for a human to be in every loop — and a strong case that humans should not be.</div>
+      </div>
+      <div class="rv ac ac-a" data-rv="2">
+        <div class="at">Meaning-Making Layer</div>
+        <div class="ab"><strong>Judgment, taste, ambiguity resolution.</strong> Humans setting direction, supplying values, taking responsibility — augmented by agents but not replaced by them.</div>
+      </div>
+    </div>
+    <div>
+      <svg width="100%" height="460" viewBox="0 0 500 460">
+        <defs>
+          <radialGradient id="outerRing" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FE9339" stop-opacity=".22"/>
+            <stop offset="70%" stop-color="#FE9339" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#FE9339" stop-opacity=".05"/>
+          </radialGradient>
+          <radialGradient id="innerCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#9333EA" stop-opacity=".40"/>
+            <stop offset="70%" stop-color="#9333EA" stop-opacity=".20"/>
+            <stop offset="100%" stop-color="#9333EA" stop-opacity=".08"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Outer ring -->
+        <circle cx="250" cy="235" r="175" fill="url(#outerRing)" stroke="#FE9339" stroke-width="1.5"/>
+        <text x="250" y="85" text-anchor="middle" font-family="Outfit,sans-serif" font-size="16" fill="#FE9339" font-weight="700">Humans + Agents</text>
+
+        <!-- Inner core -->
+        <circle cx="250" cy="235" r="82" fill="url(#innerCore)" stroke="#9333EA" stroke-width="2"/>
+        <text x="250" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="14" fill="#9333EA" font-weight="700">Autonomic</text>
+        <text x="250" y="250" text-anchor="middle" font-family="Outfit,sans-serif" font-size="14" fill="#9333EA" font-weight="700">Core</text>
+
+        <!-- Brain specimen (left) - more illustrative, less geometric -->
+        <g>
+          <circle cx="75" cy="390" r="48" fill="rgba(27,150,255,.10)" stroke="#1B96FF" stroke-width="1.5"/>
+          <!-- More detailed stylized brain -->
+          <path d="M 55 388 C 50 372 58 360 70 360 C 73 354 80 354 83 360 C 90 358 96 365 95 374 C 100 376 102 382 100 388 C 102 396 96 404 88 405 C 84 410 76 410 72 405 C 62 408 54 400 55 388 Z" fill="rgba(27,150,255,.20)" stroke="#1B96FF" stroke-width="1.3"/>
+          <!-- Brain folds -->
+          <path d="M 62 378 Q 70 382 78 378" fill="none" stroke="#1B96FF" stroke-width="1" opacity=".55"/>
+          <path d="M 60 388 Q 70 392 80 388" fill="none" stroke="#1B96FF" stroke-width="1" opacity=".55"/>
+          <path d="M 65 398 Q 73 402 85 398" fill="none" stroke="#1B96FF" stroke-width="1" opacity=".55"/>
+          <line x1="75" y1="362" x2="75" y2="404" stroke="#1B96FF" stroke-width="0.8" opacity=".4"/>
+          <!-- Brain stem -->
+          <path d="M 72 405 Q 75 415 74 422" fill="none" stroke="#1B96FF" stroke-width="1.2" opacity=".5"/>
+        </g>
+        <line x1="120" y1="372" x2="180" y2="290" stroke="#1B96FF" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+        <rect x="20" y="442" width="115" height="22" rx="11" fill="rgba(27,150,255,.18)" stroke="#1B96FF" stroke-width="1"/>
+        <text x="77" y="457" text-anchor="middle" font-family="Outfit,sans-serif" font-size="11" fill="#1B96FF" font-weight="700">Meaning making</text>
+
+        <!-- Body/torso specimen (right) -->
+        <g>
+          <circle cx="425" cy="390" r="48" fill="rgba(147,51,234,.10)" stroke="#9333EA" stroke-width="1.5"/>
+          <!-- Stylized torso outline -->
+          <path d="M 410 358 Q 415 354 425 354 Q 435 354 440 358 L 442 375 L 445 410 Q 442 415 425 415 Q 408 415 405 410 L 408 375 Z" fill="rgba(147,51,234,.08)" stroke="#9333EA" stroke-width="1.3"/>
+          <!-- Spine/center -->
+          <line x1="425" y1="358" x2="425" y2="415" stroke="#9333EA" stroke-width="0.8" opacity=".4" stroke-dasharray="2,2"/>
+          <!-- Lungs (oval shapes) -->
+          <ellipse cx="416" cy="378" rx="6" ry="11" fill="rgba(27,150,255,.30)" stroke="#1B96FF" stroke-width="1"/>
+          <ellipse cx="434" cy="378" rx="6" ry="11" fill="rgba(27,150,255,.30)" stroke="#1B96FF" stroke-width="1"/>
+          <!-- Heart -->
+          <path d="M 422 394 C 419 391 416 392 416 396 C 416 400 422 405 425 408 C 428 405 434 400 434 396 C 434 392 431 391 428 394 C 426 391 424 391 422 394 Z" fill="rgba(234,0,30,.40)" stroke="#EA001E" stroke-width="1"/>
+        </g>
+        <line x1="380" y1="372" x2="320" y2="290" stroke="#9333EA" stroke-width="1" stroke-dasharray="3,3" opacity=".5"/>
+        <rect x="345" y="442" width="160" height="22" rx="11" fill="rgba(147,51,234,.18)" stroke="#9333EA" stroke-width="1"/>
+        <text x="425" y="457" text-anchor="middle" font-family="Outfit,sans-serif" font-size="10" fill="#9333EA" font-weight="700">Optimizing · coordinating · executing</text>
+
+        <text x="250" y="35" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" letter-spacing="2">ORGANIZATIONAL ANATOMY</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 20 — HUMAN VS AGENT WORK ════════════════ -->
+<div class="slide" data-section="WORK">
+  <div class="sn ai d1">WORK · THE DIVISION OF LABOR</div>
+  <h2 class="ai d2">Which work is for humans, <span class="gr">which for agents</span>?</h2>
+  <p class="lead ai d3" style="max-width:920px;">A capability-by-capability sort. The line isn't fixed — but it's clearer than it was a year ago.</p>
+
+  <div class="ai d4" style="margin-top:14px;">
+    <table style="width:100%;border-collapse:separate;border-spacing:0 5px;">
+      <thead>
+        <tr>
+          <th style="width:33%;text-align:right;padding:8px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--accent-purple);text-transform:uppercase;">Humans + AI (Co-Intelligence)</th>
+          <th style="width:18%;text-align:center;padding:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:var(--t3);text-transform:uppercase;">Capability</th>
+          <th style="width:33%;text-align:left;padding:8px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--accent-green);text-transform:uppercase;">Agents alone (Autonomic)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:right;padding:11px 16px;background:var(--apur-bg);border:1px solid var(--apur-bd);border-radius:8px 0 0 8px;font-family:var(--font-body);font-size:14px;color:var(--t1);">Navigating ambiguity</td>
+          <td style="text-align:center;padding:11px;background:var(--bg2);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);font-family:var(--font-heading);font-size:14px;color:var(--sf-blue-light);font-weight:600;">Sensing · Remembering</td>
+          <td style="text-align:left;padding:11px 16px;background:var(--agrn-bg);border:1px solid var(--agrn-bd);border-radius:0 8px 8px 0;font-family:var(--font-body);font-size:14px;color:var(--t1);">Processing unstructured data</td>
+        </tr>
+        <tr>
+          <td style="text-align:right;padding:11px 16px;background:var(--apur-bg);border:1px solid var(--apur-bd);border-radius:8px 0 0 8px;font-family:var(--font-body);font-size:14px;color:var(--t1);">Expressing values or taste</td>
+          <td style="text-align:center;padding:11px;background:var(--bg2);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);font-family:var(--font-heading);font-size:14px;color:var(--sf-blue-light);font-weight:600;">Judging · Deciding</td>
+          <td style="text-align:left;padding:11px 16px;background:var(--agrn-bg);border:1px solid var(--agrn-bd);border-radius:0 8px 8px 0;font-family:var(--font-body);font-size:14px;color:var(--t1);">Optimizing for outcomes</td>
+        </tr>
+        <tr>
+          <td style="text-align:right;padding:11px 16px;background:var(--apur-bg);border:1px solid var(--apur-bd);border-radius:8px 0 0 8px;font-family:var(--font-body);font-size:14px;color:var(--t1);">Integrating cross-domain knowledge</td>
+          <td style="text-align:center;padding:11px;background:var(--bg2);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);font-family:var(--font-heading);font-size:14px;color:var(--sf-blue-light);font-weight:600;">Ideation · Collaboration</td>
+          <td style="text-align:left;padding:11px 16px;background:var(--agrn-bg);border:1px solid var(--agrn-bd);border-radius:0 8px 8px 0;font-family:var(--font-body);font-size:14px;color:var(--t1);">Generating options</td>
+        </tr>
+        <tr>
+          <td style="text-align:right;padding:11px 16px;background:var(--apur-bg);border:1px solid var(--apur-bd);border-radius:8px 0 0 8px;font-family:var(--font-body);font-size:14px;color:var(--t1);">Assessing causality &amp; rationale</td>
+          <td style="text-align:center;padding:11px;background:var(--bg2);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);font-family:var(--font-heading);font-size:14px;color:var(--sf-blue-light);font-weight:600;">Reasoning · Planning</td>
+          <td style="text-align:left;padding:11px 16px;background:var(--agrn-bg);border:1px solid var(--agrn-bd);border-radius:0 8px 8px 0;font-family:var(--font-body);font-size:14px;color:var(--t1);">Finding complex patterns</td>
+        </tr>
+        <tr>
+          <td style="text-align:right;padding:11px 16px;background:var(--apur-bg);border:1px solid var(--apur-bd);border-radius:8px 0 0 8px;font-family:var(--font-body);font-size:14px;color:var(--t1);">Taking responsibility</td>
+          <td style="text-align:center;padding:11px;background:var(--bg2);border-top:1px solid var(--brd);border-bottom:1px solid var(--brd);font-family:var(--font-heading);font-size:14px;color:var(--sf-blue-light);font-weight:600;">Executing</td>
+          <td style="text-align:left;padding:11px 16px;background:var(--agrn-bg);border:1px solid var(--agrn-bd);border-radius:0 8px 8px 0;font-family:var(--font-body);font-size:14px;color:var(--t1);">Executing verifiable tasks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="ai d5" style="margin-top:16px;text-align:center;">
+    <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--accent-purple);text-transform:uppercase;">← Non-verifiable</span>
+    <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--t3);margin:0 18px;">·</span>
+    <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;color:var(--accent-green);text-transform:uppercase;">Verifiable →</span>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 21 — STRONG BUNDLES (Garicano) ════════════════ -->
+<div class="slide" data-section="WORK">
+  <div class="sn ai d1">WORK · WHAT PERSISTS</div>
+  <h2 class="ai d2">Strongly bundled work <span class="gr">persists</span></h2>
+
+  <div class="two ai d3">
+    <div>
+      <div class="quote" style="font-size:20px;line-height:1.55;border-left-color:var(--accent-green);">
+        "The clerical task, writing down transactions and reconciling ledgers, is a weak bundle. The accountant's job is a strong bundle. She interprets tax law as it applies to a specific client, signs the audit that the bank and the SEC will rely on, and carries the legal exposure."
+      </div>
+      <div class="attrib" style="margin-top:14px;">— Luis Garicano, <em>The Task is not the Job</em></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px;">Three traits make a bundle stronger:</h3>
+
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px;margin-bottom:10px;border-left:3px solid var(--accent-green);">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--accent-green);line-height:1;">1</div>
+          <div>
+            <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:4px;">Unpredictable demand</div>
+            <div style="font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.5;">Work where the next task can't be specified in advance — the case that doesn't fit the playbook.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px;margin-bottom:10px;border-left:3px solid var(--accent-green);">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--accent-green);line-height:1;">2</div>
+          <div>
+            <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:4px;">Production spillovers</div>
+            <div style="font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.5;">Related tasks that benefit each other — the synthesis is more valuable than the sum of the parts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:12px;padding:18px;border-left:3px solid var(--accent-green);">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div style="font-family:var(--font-mono);font-size:24px;font-weight:700;color:var(--accent-green);line-height:1;">3</div>
+          <div>
+            <div style="font-family:var(--font-heading);font-size:16px;font-weight:700;margin-bottom:4px;">The measurement problem</div>
+            <div style="font-family:var(--font-body);font-size:14px;color:var(--t2);line-height:1.5;">Output that's hard to evaluate piece-by-piece, but recognizable as good or bad in aggregate. Resistant to decomposition.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 22 — WHY HUMANS REMAIN ════════════════ -->
+<div class="slide" data-section="WORK" data-reveals="4">
+  <div class="sn ai d1">WORK · WHY HUMANS REMAIN ESSENTIAL</div>
+  <h2 class="ai d2">As agents gain capability, <span class="gr">human work concentrates</span></h2>
+
+  <div class="four ai d3" style="margin-top:14px;">
+    <div class="rv" data-rv="1">
+      <div class="c" style="border-top:3px solid var(--sf-blue);">
+        <div class="cl">Reason 1</div>
+        <div class="ct">Responsibility is human</div>
+        <div class="cd" style="margin-bottom:12px;">Once you're making judgments, judgments come with responsibilities. And responsibility lies with humans at the end of the day.</div>
+        <div class="pull-attr">— Joy Buolamwini</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="2">
+      <div class="c" style="border-top:3px solid var(--accent-green);">
+        <div class="cl">Reason 2</div>
+        <div class="ct">Humans rarely know what they want</div>
+        <div class="cd">Stating top-level goals isn't sufficient. At each stage new decision points are entailed and new preferences revealed. Taste cannot be fractally unrolled from a few bits of initial input.</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="3">
+      <div class="c" style="border-top:3px solid var(--accent-amber);">
+        <div class="cl">Reason 3</div>
+        <div class="ct">Humans provide useful friction</div>
+        <div class="cd" style="margin-bottom:12px;">"Managers didn't just move information around — they edited it, and decided what mattered. A world model replaces that editorial function with something that feels like judgment but isn't."</div>
+        <div class="pull-attr">— Nate B Jones</div>
+      </div>
+    </div>
+    <div class="rv" data-rv="4">
+      <div class="c" style="border-top:3px solid var(--accent-purple);">
+        <div class="cl">Reason 4</div>
+        <div class="ct">Humanness may become scarce</div>
+        <div class="cd">A post-commodity economy may be emerging, where a growing share of expenditure goes toward goods and services whose value is inseparable from the human who provided them.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull ai d4" style="margin-top:18px;border-left-color:var(--accent-purple);">
+    <div class="pull-txt">"In the intelligence era, we'll have to separate the parts of work that are about meaning from the parts that are just busywork — and let machines handle the busywork."</div>
+    <div class="pull-attr">— Sam Altman</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 23 — IMAGINE IF (2006/2025) ════════════════ -->
+<div class="slide close-s" data-section="CUSTOMERS" data-reveals="1">
+  <div class="ai d1" style="font-family:var(--font-mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent-purple);margin-bottom:30px;">CUSTOMERS</div>
+  <h1 class="ai d2" style="font-size:clamp(36px,4.6vw,64px);max-width:1100px;line-height:1.15;">Imagine if, in 2006, you'd known<br>how the combination of<br><span class="a">search, mobile apps, and social media</span><br>would revolutionize how businesses<br>connected to their customers.</h1>
+  <div class="dv ai d3" style="margin:30px auto;"></div>
+  <div class="rv" data-rv="1" style="max-width:900px;margin:0 auto;">
+    <p class="sub" style="font-size:20px;color:var(--t1);font-style:italic;">Now imagine, in 2025, you'd known how the combination of <strong style="color:var(--accent-purple);font-style:normal;">coding capability, autonomy, and agency</strong> would do it again.</p>
+    <p style="font-family:var(--font-mono);font-size:13px;color:var(--accent-purple);letter-spacing:2px;margin-top:20px;">YOU'RE STANDING IN THE EQUIVALENT MOMENT NOW</p>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 24 — PERSONAL AI ADOPTION ════════════════ -->
+<div class="slide" data-section="CUSTOMERS">
+  <div class="sn ai d1">CUSTOMERS · ADOPTION IS ALREADY HERE</div>
+  <h2 class="ai d2">Personal AI use is <span class="pu">emerging rapidly</span> — and most of it isn't work</h2>
+  <div class="two ai d3">
+    <div>
+      <p class="lead">The 2026 customer is not the 2024 customer. They've spent eighteen months talking to AI several times a day, often about things they would not have brought to a search engine, a doctor, or a friend.</p>
+
+      <div class="metrics">
+        <div class="metric" style="border-color:rgba(147,51,234,.3);">
+          <div class="mnum" style="color:var(--accent-purple);">1/3</div>
+          <div class="mlbl">of Americans interact with AI several times a day or almost constantly</div>
+        </div>
+        <div class="metric" style="border-color:rgba(46,132,74,.3);">
+          <div class="mnum" style="color:var(--accent-green);">&gt;70%</div>
+          <div class="mlbl">of ChatGPT messages are non-work-related</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ac ac-p">
+        <div class="at">What this means for incumbents</div>
+        <div class="ab">Customers are forming behavioral patterns and brand intimacies with AI systems before any of your products have an AI strategy. <strong>The reference experience for "intelligent product" is being set somewhere else.</strong></div>
+      </div>
+
+      <div class="pull" style="border-left-color:var(--accent-purple);">
+        <div class="pull-txt">"We find…even faster growth in non-work-related [ChatGPT] messages, which have grown from 53% to more than 70% of all usage."</div>
+        <div class="pull-attr">— Chatterji et al., NBER Working Paper No. 34255</div>
+      </div>
+
+      <div class="pull" style="border-left-color:var(--sf-blue-light);">
+        <div class="pull-txt">"One-third of Americans interact with AI several times a day or almost constantly."</div>
+        <div class="pull-attr">— Pew Research Center, McClain et al., 2025</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 25 — HACKERS BUILDING ════════════════ -->
+<div class="slide" data-section="CUSTOMERS">
+  <div class="sn ai d1">CUSTOMERS · BOTTOM-UP ADOPTION</div>
+  <h2 class="ai d2">Early adopters are <span class="pu">hacking personal AI solutions</span> with increasingly capable agents</h2>
+
+  <div class="two ai d3">
+    <div>
+      <p class="lead">The infrastructure is forming bottom-up, faster than any enterprise vendor can ship. The pattern that defined the early consumer internet — power users assembling their own stack out of whatever's lying around — is replaying with agents.</p>
+
+      <div class="ac ac-p">
+        <div class="at">The signal in YouTube searches</div>
+        <div class="ab"><strong>"How to build your own AI assistant"</strong>, <strong>"Claude Cowork: a taste of AGI"</strong>, <strong>"Vibe coding tutorials"</strong>, <strong>"New Clawdbot is insane."</strong> Search trends compound. The early-adopter trail is wide.</div>
+      </div>
+
+      <div class="ac ac-b">
+        <div class="at">What enterprises miss</div>
+        <div class="ab">The customer arriving at your product in 2027 has already configured three agents at home. Their expectation of intelligence is set by what they built themselves — not by what you ship.</div>
+      </div>
+    </div>
+    <div>
+      <!-- Mock "screen feed" of user-generated content -->
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-radius:14px;padding:20px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:2px;color:var(--t3);margin-bottom:14px;">↳ TRENDING IN AI COMMUNITIES</div>
+
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid var(--accent-pink);">
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--t1);margin-bottom:6px;font-weight:500;">How to Build Your Own AI Assistant</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--t3);">YouTube · 2.3M views</div>
+        </div>
+
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid var(--accent-amber);">
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--t1);margin-bottom:6px;font-weight:500;">New Clawdbot is INSANE!</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--t3);">YouTube · 890K views</div>
+        </div>
+
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid var(--sf-blue-light);">
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--t1);margin-bottom:6px;font-weight:500;">Claude Cowork: A taste of AGI</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--t3);">YouTube · 1.1M views</div>
+        </div>
+
+        <div style="background:var(--bg3);border-radius:10px;padding:14px;margin-bottom:14px;border-left:3px solid var(--accent-green);">
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--t1);margin-bottom:6px;font-weight:500;">How to Get The Most Out of Vibe Coding | Startup School</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--t3);">YouTube · Startup School</div>
+        </div>
+
+        <div style="background:rgba(254,147,57,.08);border:1px solid rgba(254,147,57,.25);border-radius:10px;padding:14px;">
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--t1);margin-bottom:8px;font-style:italic;">"I wired Claude into my Discord bot in a weekend. Runs my server now."</div>
+          <div style="font-family:var(--font-mono);font-size:10px;color:var(--accent-amber);">↳ Reddit / r/AI_Agents</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 26 — UNMET NEEDS ════════════════ -->
+<div class="slide" data-section="CUSTOMERS">
+  <div class="sn ai d1">CUSTOMERS · THE REFRAME</div>
+  <h2 class="ai d2">An "unmet needs" lens shows <span class="pu">"good enough" AI in a new light</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">If you measure AI against expert humans, it often falls short. If you measure it against <em>access</em> — the experience of those for whom the expert human was never available — the picture inverts. <strong>AI doesn't have to be best. It has to be available.</strong></p>
+
+  <div class="three ai d4" style="margin-top:14px;">
+    <div class="c" style="border-top:3px solid var(--accent-red);">
+      <div class="cl">Unmet Need 01</div>
+      <div class="ct">Healthcare</div>
+      <div class="cd">A primary-care physician you can talk to at 2 AM about a worrying symptom, in your language, without a co-pay or three-week wait. Not better than the best doctor — but better than no doctor.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-purple);">
+      <div class="cl">Unmet Need 02</div>
+      <div class="ct">Therapy &amp; Companionship</div>
+      <div class="cd">A consistent presence that remembers what you said yesterday, costs nothing per session, and is reachable from inside your worst moment. The clinical objections are valid. The behavioral pattern is forming anyway.</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-gold);">
+      <div class="cl">Unmet Need 03</div>
+      <div class="ct">Religion &amp; Meaning</div>
+      <div class="cd">Spiritual guidance, ritual continuity, scripture interpretation, end-of-life conversation. Areas where institutional decline left a hole, and AI is increasingly being asked to fill it — for better and worse.</div>
+    </div>
+  </div>
+
+  <div class="ac ac-a ai d5" style="margin-top:20px;">
+    <div class="at">The strategic implication</div>
+    <div class="ab">"Good enough AI for the underserved" is not a smaller market than "best-in-class AI for the well-served." <strong>It may be the larger one, and it's forming below most enterprise radars.</strong> The product category that defines the next decade may not be one any incumbent is currently building.</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 27 — POWER SHIFTS ════════════════ -->
+<div class="slide" data-section="CUSTOMERS">
+  <div class="sn ai d1">CUSTOMERS · POWER REDISTRIBUTION</div>
+  <h2 class="ai d2">Agents shift power to <span class="pu">consumers and smaller players</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">Most consumers don't optimize every dollar, every day. Agentic AI breaks that equation — the cost of comparison shopping, complaint resolution, and counter-offer drafting collapses toward zero. The asymmetries that defined consumer markets quietly invert.</p>
+
+  <div class="three ai d4" style="margin-top:14px;">
+    <div class="c" style="border-top:3px solid var(--accent-red);">
+      <div class="cl">Shift 01</div>
+      <div class="ct">Less loyalty</div>
+      <div class="cd" style="margin-bottom:10px;">When an agent compares your rates against everyone else's nightly — and switches you without friction — sticky-by-default business models stop being sticky.</div>
+      <div class="pull-attr">McKinsey, "The end of inertia"</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-green);">
+      <div class="cl">Shift 02</div>
+      <div class="ct">Better service</div>
+      <div class="cd" style="margin-bottom:10px;">A controlled study found <strong>49%</strong> of AI-assisted customer complaints received relief, compared to 40% for human-filed ones.</div>
+      <div class="pull-attr">Minkuo Shin, City University of Hong Kong</div>
+    </div>
+    <div class="c" style="border-top:3px solid var(--accent-amber);">
+      <div class="cl">Shift 03</div>
+      <div class="ct">Better negotiation</div>
+      <div class="cd" style="margin-bottom:10px;">Users who used AI to negotiate car purchases and apartment rentals saw significant performance improvements. The premium that informed buyers used to capture is being democratized.</div>
+      <div class="pull-attr">Ryan Shea, Columbia University</div>
+    </div>
+  </div>
+
+  <div class="ac ac-p ai d5" style="margin-top:20px;">
+    <div class="at">The second-order question</div>
+    <div class="ab">If a meaningful share of customer decisions runs through agents — comparing, negotiating, switching — then <strong>your customer is no longer your direct customer.</strong> Your marketing reaches the agent first. Your loyalty programs reach the agent first. Your customer service is judged by the agent first. What does brand even mean in that environment?</div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 28 — A2A LANDSCAPE ════════════════ -->
+<div class="slide" data-section="CUSTOMERS" data-reveals="3">
+  <div class="sn ai d1">CUSTOMERS · THE NEW MARKET TOPOLOGY</div>
+  <h2 class="ai d2">Agents require a <span class="pu">scaled response</span> from agentic enterprises</h2>
+  <p class="lead ai d3" style="max-width:920px;">Three new market quadrants are opening up — categories that didn't exist as named entities a year ago. Each represents a new interface, a new protocol, a new addressable market.</p>
+
+  <div class="two-6 ai d4">
+    <div>
+      <svg width="100%" height="460" viewBox="0 0 500 460">
+        <text x="125" y="35" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#e8ecf4" font-weight="700">Business</text>
+        <text x="265" y="35" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#e8ecf4" font-weight="700">Consumer</text>
+        <text x="405" y="35" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#e8ecf4" font-weight="700">Agent</text>
+        <text x="265" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" letter-spacing="2">CUSTOMER ENTITY</text>
+
+        <text x="20" y="100" font-family="Outfit,sans-serif" font-size="12" fill="#e8ecf4" font-weight="700" transform="rotate(-90 20 100)">Business</text>
+        <text x="20" y="230" font-family="Outfit,sans-serif" font-size="12" fill="#e8ecf4" font-weight="700" transform="rotate(-90 20 230)">Consumer</text>
+        <text x="20" y="370" font-family="Outfit,sans-serif" font-size="12" fill="#e8ecf4" font-weight="700" transform="rotate(-90 20 370)">Agent</text>
+
+        <!-- Traditional (always visible) -->
+        <rect x="55" y="55" width="140" height="90" rx="8" fill="rgba(91,106,130,.08)" stroke="#5a6a82" stroke-width="1" opacity=".6"/>
+        <text x="125" y="100" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" fill="#8b95a8" font-weight="700">B2B</text>
+        <text x="125" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">established</text>
+
+        <rect x="200" y="55" width="140" height="90" rx="8" fill="rgba(91,106,130,.08)" stroke="#5a6a82" stroke-width="1" opacity=".6"/>
+        <text x="270" y="100" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" fill="#8b95a8" font-weight="700">B2C</text>
+        <text x="270" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">established</text>
+
+        <rect x="55" y="185" width="140" height="90" rx="8" fill="rgba(91,106,130,.08)" stroke="#5a6a82" stroke-width="1" opacity=".6"/>
+        <text x="125" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" fill="#8b95a8" font-weight="700">C2B</text>
+        <text x="125" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">established</text>
+
+        <rect x="200" y="185" width="140" height="90" rx="8" fill="rgba(91,106,130,.08)" stroke="#5a6a82" stroke-width="1" opacity=".6"/>
+        <text x="270" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="20" fill="#8b95a8" font-weight="700">C2C</text>
+        <text x="270" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#8b95a8">established</text>
+
+        <!-- B2A (reveal 1) -->
+        <g class="rv-scale" data-rv="1" style="transform-origin:415px 100px;">
+          <rect x="345" y="55" width="140" height="90" rx="8" fill="rgba(27,150,255,.15)" stroke="#1B96FF" stroke-width="2"/>
+          <text x="415" y="100" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" fill="#1B96FF" font-weight="700">B2A</text>
+          <text x="415" y="120" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF" letter-spacing="1">NEW · selling to agents</text>
+        </g>
+
+        <!-- C2A (reveal 1) -->
+        <g class="rv-scale" data-rv="1" style="transform-origin:415px 230px;">
+          <rect x="345" y="185" width="140" height="90" rx="8" fill="rgba(147,51,234,.15)" stroke="#9333EA" stroke-width="2"/>
+          <text x="415" y="230" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" fill="#9333EA" font-weight="700">C2A</text>
+          <text x="415" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9333EA" letter-spacing="1">NEW · personal AI</text>
+        </g>
+
+        <!-- A2B, A2C (reveal 2) -->
+        <g class="rv-scale" data-rv="2" style="transform-origin:125px 360px;">
+          <rect x="55" y="315" width="140" height="90" rx="8" fill="rgba(46,132,74,.15)" stroke="#2E844A" stroke-width="2"/>
+          <text x="125" y="360" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" fill="#2E844A" font-weight="700">A2B</text>
+          <text x="125" y="380" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2E844A" letter-spacing="1">NEW · agent buyers</text>
+        </g>
+        <g class="rv-scale" data-rv="2" style="transform-origin:270px 360px;">
+          <rect x="200" y="315" width="140" height="90" rx="8" fill="rgba(254,147,57,.15)" stroke="#FE9339" stroke-width="2"/>
+          <text x="270" y="360" text-anchor="middle" font-family="Outfit,sans-serif" font-size="22" fill="#FE9339" font-weight="700">A2C</text>
+          <text x="270" y="380" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339" letter-spacing="1">NEW · agent-to-human</text>
+        </g>
+
+        <!-- A2A (reveal 3) -->
+        <g class="rv-scale" data-rv="3" style="transform-origin:415px 360px;">
+          <rect x="345" y="315" width="140" height="90" rx="8" fill="rgba(244,188,37,.18)" stroke="#F4BC25" stroke-width="2.5"/>
+          <text x="415" y="360" text-anchor="middle" font-family="Outfit,sans-serif" font-size="24" fill="#F4BC25" font-weight="700">A2A</text>
+          <text x="415" y="380" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F4BC25" letter-spacing="1">NEW · agent protocols</text>
+        </g>
+
+        <text x="250" y="440" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#8b95a8" letter-spacing="2">FIVE NEW QUADRANTS, ALL EMERGING SIMULTANEOUSLY</text>
+      </svg>
+    </div>
+    <div>
+      <h3>Provider entity, by row</h3>
+      <ul class="bl">
+        <li><strong>B2A.</strong> Selling to agents acting on behalf of users. Your product, ranked and chosen by an algorithm representing a customer.</li>
+        <li><strong>C2A.</strong> Consumers operating within personal-AI environments — wearables, ambient interfaces, persistent assistants.</li>
+        <li><strong>A2B / A2C.</strong> Your own agents reaching customer agents, customer humans, partner agents.</li>
+        <li><strong>A2A.</strong> Agent-to-agent commerce, negotiation, coordination. Protocol-mediated economic activity.</li>
+      </ul>
+
+      <div class="ac ac-b" style="margin-top:14px;">
+        <div class="at">The category gap</div>
+        <div class="ab">Most enterprises have a strategy for one quadrant — usually B2C or B2B. <strong>Almost none have an explicit strategy for being chosen by an agent</strong>, communicating with an agent, or selling another agent's output downstream.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 29 — CUSTOMER JOURNEY EVOLUTION ════════════════ -->
+<div class="slide" data-section="LEADING" data-reveals="2">
+  <div class="sn ai d1">LEADING · WHAT BREAKS, WHAT BENDS</div>
+  <h2 class="ai d2">The CRM/Martech stack made <span class="am">customer experience a coordination problem</span></h2>
+
+  <div class="two-4 ai d3">
+    <div>
+      <p class="lead">Three states of the same customer journey. Each layer of tooling solved a problem; each layer also created an ownership conflict that the next layer tried to resolve. Agentic coordination is the layer that resolves the resolvers.</p>
+
+      <!-- Reveal 0 (always visible): the baseline -->
+      <div class="ac ac-b">
+        <div class="at">State 1 · The CRM/Martech sprawl</div>
+        <div class="ab">Marketing, sales, service, and commerce each own a slice of the customer. Each has its own tools. Each has its own data model. Each generates its own version of the truth.</div>
+      </div>
+
+      <!-- Reveal 1 -->
+      <div class="rv ac ac-r" data-rv="1">
+        <div class="at">State 2 · Ownership conflicts surface</div>
+        <div class="ab">Whose customer is this — Marketing's MQL, Sales's opportunity, Service's ticket, or Commerce's order? The handoffs are the leak. The customer feels every seam.</div>
+      </div>
+
+      <!-- Reveal 2 -->
+      <div class="rv ac ac-g" data-rv="2">
+        <div class="at">State 3 · The agentic layer resolves the seam</div>
+        <div class="ab">A coordinating layer that doesn't replace the underlying systems but coordinates across them — handing context between functions, holding the customer's state, taking action across boundaries.</div>
+      </div>
+    </div>
+
+    <div>
+      <svg width="100%" height="460" viewBox="0 0 500 460">
+        <!-- Customer at center -->
+        <circle cx="250" cy="230" r="36" fill="rgba(244,188,37,.18)" stroke="#F4BC25" stroke-width="2.5"/>
+        <text x="250" y="228" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#F4BC25" font-weight="700">Customer</text>
+        <text x="250" y="244" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#F4BC25">state</text>
+
+        <!-- Four function blocks (always visible) -->
+        <g>
+          <!-- Marketing (top-left) -->
+          <rect x="60" y="60" width="130" height="65" rx="8" fill="rgba(27,150,255,.10)" stroke="#1B96FF" stroke-width="1.5"/>
+          <text x="125" y="85" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#1B96FF" font-weight="700">Marketing</text>
+          <text x="125" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF" opacity=".7">MQL · campaigns</text>
+          <text x="125" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#1B96FF" opacity=".7">attribution</text>
+
+          <!-- Sales (top-right) -->
+          <rect x="310" y="60" width="130" height="65" rx="8" fill="rgba(46,132,74,.10)" stroke="#2E844A" stroke-width="1.5"/>
+          <text x="375" y="85" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#2E844A" font-weight="700">Sales</text>
+          <text x="375" y="103" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2E844A" opacity=".7">opp · pipeline</text>
+          <text x="375" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#2E844A" opacity=".7">forecast</text>
+
+          <!-- Service (bottom-left) -->
+          <rect x="60" y="335" width="130" height="65" rx="8" fill="rgba(254,147,57,.10)" stroke="#FE9339" stroke-width="1.5"/>
+          <text x="125" y="360" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#FE9339" font-weight="700">Service</text>
+          <text x="125" y="378" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339" opacity=".7">tickets · SLAs</text>
+          <text x="125" y="391" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#FE9339" opacity=".7">CSAT</text>
+
+          <!-- Commerce (bottom-right) -->
+          <rect x="310" y="335" width="130" height="65" rx="8" fill="rgba(147,51,234,.10)" stroke="#9333EA" stroke-width="1.5"/>
+          <text x="375" y="360" text-anchor="middle" font-family="Outfit,sans-serif" font-size="13" fill="#9333EA" font-weight="700">Commerce</text>
+          <text x="375" y="378" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9333EA" opacity=".7">orders · cart</text>
+          <text x="375" y="391" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#9333EA" opacity=".7">fulfillment</text>
+
+          <!-- Static connecting lines (handoffs) -->
+          <line x1="180" y1="125" x2="225" y2="205" stroke="#1B96FF" stroke-width="1" opacity=".4" stroke-dasharray="3,3"/>
+          <line x1="320" y1="125" x2="275" y2="205" stroke="#2E844A" stroke-width="1" opacity=".4" stroke-dasharray="3,3"/>
+          <line x1="180" y1="335" x2="225" y2="255" stroke="#FE9339" stroke-width="1" opacity=".4" stroke-dasharray="3,3"/>
+          <line x1="320" y1="335" x2="275" y2="255" stroke="#9333EA" stroke-width="1" opacity=".4" stroke-dasharray="3,3"/>
+        </g>
+
+        <!-- Reveal 1: red conflict X marks on handoffs -->
+        <g class="rv-scale" data-rv="1" style="transform-origin:250px 230px;">
+          <g transform="translate(195, 165)">
+            <circle r="12" fill="rgba(234,0,30,.20)" stroke="#EA001E" stroke-width="1.5"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#EA001E" stroke-width="2"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#EA001E" stroke-width="2"/>
+          </g>
+          <g transform="translate(305, 165)">
+            <circle r="12" fill="rgba(234,0,30,.20)" stroke="#EA001E" stroke-width="1.5"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#EA001E" stroke-width="2"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#EA001E" stroke-width="2"/>
+          </g>
+          <g transform="translate(195, 295)">
+            <circle r="12" fill="rgba(234,0,30,.20)" stroke="#EA001E" stroke-width="1.5"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#EA001E" stroke-width="2"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#EA001E" stroke-width="2"/>
+          </g>
+          <g transform="translate(305, 295)">
+            <circle r="12" fill="rgba(234,0,30,.20)" stroke="#EA001E" stroke-width="1.5"/>
+            <line x1="-5" y1="-5" x2="5" y2="5" stroke="#EA001E" stroke-width="2"/>
+            <line x1="-5" y1="5" x2="5" y2="-5" stroke="#EA001E" stroke-width="2"/>
+          </g>
+          <text x="250" y="425" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#EA001E" letter-spacing="2">SEAMS LEAK CONTEXT</text>
+        </g>
+
+        <!-- Reveal 2: agentic coordination ring -->
+        <g class="rv-scale" data-rv="2" style="transform-origin:250px 230px;">
+          <circle cx="250" cy="230" r="148" fill="none" stroke="#2E844A" stroke-width="2" stroke-dasharray="6,4" opacity=".7"/>
+          <circle cx="250" cy="230" r="148" fill="rgba(46,132,74,.05)"/>
+          <text x="250" y="60" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#2E844A" letter-spacing="2.5" font-weight="600">AGENTIC COORDINATION</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 30 — ADOPTING vs ADAPTING ════════════════ -->
+<div class="slide" data-section="LEADING" data-reveals="2">
+  <div class="sn ai d1">LEADING · WHAT TO DO NOW</div>
+  <h2 class="ai d2">Leaders must focus on both <span class="am">adopting</span> and <span class="am">adapting</span></h2>
+  <p class="lead ai d3" style="max-width:920px;">Most enterprise AI programs are doing one and calling it both. <strong>Adoption</strong> is putting AI inside the existing business. <strong>Adaptation</strong> is reshaping the business so AI can do something it couldn't do before. The first is necessary. Only the second is differentiating.</p>
+
+  <div class="two ai d4" style="margin-top:14px;">
+    <div class="rv" data-rv="1">
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-left:4px solid var(--sf-blue);border-radius:12px;padding:24px;">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:2.5px;color:var(--sf-blue-light);text-transform:uppercase;margin-bottom:10px;">Adopting · Doing today's work better</div>
+        <h3 style="color:var(--sf-blue-light);font-size:22px;margin-bottom:14px;">Putting AI inside the business</h3>
+        <ul class="bl" style="margin-top:0;">
+          <li><strong>Form an AI council.</strong> Cross-functional, decision-empowered, not advisory.</li>
+          <li><strong>Inventory exposure.</strong> Where in current processes is AI a force multiplier? Where is it a vulnerability?</li>
+          <li><strong>Pilot in verifiable domains.</strong> Sales, support, code, content — places where outputs can be checked.</li>
+          <li><strong>Build the harness, not the model.</strong> Tool integration, context, safety, orchestration. This is the work.</li>
+          <li><strong>Measure unit economics, not just productivity.</strong> Cost-per-resolved-ticket beats minutes-saved-per-week.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rv" data-rv="2">
+      <div style="background:var(--bg2);border:1px solid var(--brd);border-left:4px solid var(--accent-amber);border-radius:12px;padding:24px;">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:2.5px;color:var(--accent-amber);text-transform:uppercase;margin-bottom:10px;">Adapting · Doing tomorrow's work at all</div>
+        <h3 style="color:var(--accent-amber);font-size:22px;margin-bottom:14px;">Reshaping the business itself</h3>
+        <ul class="bl" style="margin-top:0;">
+          <li><strong>Stress-test the official future.</strong> Run scenarios where your industry's economics invert. Identify the early signals you'd see first.</li>
+          <li><strong>Map your zones of undiscussability.</strong> What futures is leadership refusing to entertain? That's where to look hardest.</li>
+          <li><strong>Plan for the customer who arrives with their own agent.</strong> Your B2A, C2A, A2A strategy. Most enterprises have none.</li>
+          <li><strong>Restructure work around the autonomic core.</strong> What belongs inside the core? What belongs outside? Who decides?</li>
+          <li><strong>Cultivate strong bundles.</strong> Invest in the parts of human work that don't decompose. That's where durable advantage lives.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SLIDE 31 — THANK YOU ════════════════ -->
+<div class="slide close-s" data-section="THANK YOU">
+  <div class="ai d1" style="font-family:var(--font-mono);font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--sf-blue);margin-bottom:32px;">SALESFORCE FUTURES</div>
+  <h1 class="ai d2" style="font-size:clamp(56px,7vw,104px);">Thank<br>you.</h1>
+  <div class="dv ai d3" style="margin:32px auto;width:60px;"></div>
+  <p class="sub ai d4" style="max-width:760px;color:var(--t3);font-size:18px;">For more from Salesforce Futures, visit<br><a href="https://www.salesforce.com/futures" style="color:var(--sf-blue-light);text-decoration:none;">salesforce.com/futures</a></p>
+  <div class="ai d5" style="margin-top:34px;font-family:var(--font-mono);font-size:11px;color:var(--t3);letter-spacing:3px;">ANTICIPATE  ·  IMAGINE  ·  SHAPE</div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="nav-bar">
+  <div class="sec" id="navSec">SALESFORCE FUTURES</div>
+  <div class="ctr"><span id="curSlide">01</span> / <span id="totSlide">31</span></div>
+  <div style="color:var(--t3);">← → · T to toggle theme</div>
+</div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  document.getElementById('totSlide').textContent = String(total).padStart(2,'0');
+  let cur = 0;
+
+  // Reveal state for each slide (how many reveals have been triggered)
+  const revealState = new Array(total).fill(0);
+
+  // Initialize each slide's reveal count
+  const revealCounts = slides.map(s => parseInt(s.dataset.reveals || '0', 10));
+
+  function applyReveals(idx){
+    const slide = slides[idx];
+    const state = revealState[idx];
+    const elements = slide.querySelectorAll('[data-rv]');
+    elements.forEach(el => {
+      const rv = parseInt(el.dataset.rv, 10);
+      if(rv <= state) el.classList.add('show');
+      else el.classList.remove('show');
+    });
+  }
+
+  function updateHint(){
+    const hint = document.getElementById('revealHint');
+    const totalReveals = revealCounts[cur];
+    const currentState = revealState[cur];
+    if(totalReveals > 0 && currentState < totalReveals){
+      hint.classList.add('show');
+    } else {
+      hint.classList.remove('show');
+    }
+  }
+
+  function goTo(idx){
+    if(idx < 0 || idx >= total) return;
+    slides[cur].classList.remove('active','exit-up');
+    if(idx > cur) slides[cur].classList.add('exit-up');
+    cur = idx;
+    slides[cur].classList.add('active');
+
+    // Reset reveals for the new slide
+    revealState[cur] = 0;
+    applyReveals(cur);
+
+    // Update chrome
+    document.getElementById('curSlide').textContent = String(cur+1).padStart(2,'0');
+    document.getElementById('navSec').textContent = slides[cur].dataset.section || '';
+    document.getElementById('progress').style.width = ((cur+1)/total*100) + '%';
+    updateHint();
+  }
+
+  function advance(){
+    // If current slide has more reveals to show, reveal next; else next slide
+    const totalReveals = revealCounts[cur];
+    if(revealState[cur] < totalReveals){
+      revealState[cur]++;
+      applyReveals(cur);
+      updateHint();
+    } else {
+      goTo(cur + 1);
+    }
+  }
+
+  function rewind(){
+    // If reveals already shown on current slide, undo last; else previous slide
+    if(revealState[cur] > 0){
+      revealState[cur]--;
+      applyReveals(cur);
+      updateHint();
+    } else {
+      goTo(cur - 1);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); advance(); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); rewind(); }
+    else if(e.key === 'Home') goTo(0);
+    else if(e.key === 'End') goTo(total - 1);
+    else if(e.key === 't' || e.key === 'T') toggleTheme();
+  });
+
+  // Click navigation (left half = rewind, right half = advance)
+  document.querySelector('.deck').addEventListener('click', e => {
+    if(e.target.tagName === 'A') return; // let links work
+    const x = e.clientX;
+    if(x < window.innerWidth / 2) rewind();
+    else advance();
+  });
+
+  function toggleTheme(){
+    const t = document.documentElement.dataset.theme;
+    document.documentElement.dataset.theme = (t === 'dark' ? 'light' : 'dark');
+  }
+  document.getElementById('togBtn').addEventListener('click', toggleTheme);
+
+  // Initial setup
+  document.getElementById('progress').style.width = (1/total*100) + '%';
+  document.getElementById('navSec').textContent = slides[0].dataset.section || '';
+  applyReveals(0);
+  updateHint();
+})();
+</script>
+
+</body>
+</html>
